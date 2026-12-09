@@ -38,6 +38,10 @@ El coeficiente de atenuación de energía es ``m=\alpha_{\mathrm{aire}}/4{,}343`
 \boxed{A_{\mathrm{aire}}=4mV}\qquad[\mathrm{m}^2].
 ```
 
+![Figura](../assets/graficas/aire.png)
+
+*Figura 3.1. Área de absorción del aire ``A_{\mathrm{aire}}=4mV`` por tercio de octava en las dos aulas del catálogo (`Datos/materiales/aulas.json`), con su volumen, temperatura y humedad. Crece aproximadamente con ``f^2``; a 5 kHz la del aula 013 es más del doble que la de la 016 porque tiene el doble de volumen y menos humedad.*
+
 ## 3.3 Pérdidas del aire del plenum
 
 Para representar de forma global las pérdidas viscotérmicas en las paredes del plenum, las fugas y la absorción de los elementos que hay dentro (tabiques, instalaciones), la cavidad se trata como un fluido ligeramente disipativo:

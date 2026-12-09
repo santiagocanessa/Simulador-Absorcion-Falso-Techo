@@ -4,7 +4,7 @@
 
 El FEM resuelve el plenum con la ecuación de Helmholtz completa en una malla 2D que sigue el perfil del fondo, sin las hipótesis de `CavAc` (rebanadas escalonadas, truncación modal). Con la misma entrada coincide con `CavAc` dentro de ``\pm0{,}005`` y es la **verificación independiente del optimizador**: se le pasa un caso ajustado (`--fit`) y se compara su ``\alpha`` con el del modelo rápido banda a banda. Corre en Julia 1.10 con Gridap y Gmsh, siempre en un proceso aparte.
 
-![Figura](../assets/tecnica/fig20.svg)
+![Figura](../assets/diagramas/fem_jl.svg)
 
 *Flujo de `fem.jl`. Sin `--fit` se ejecuta un único `run_case` con los parámetros de la línea de órdenes; `--meshpng`/`--anim` solos generan solo gráficos.*
 

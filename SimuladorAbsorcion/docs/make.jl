@@ -1,6 +1,6 @@
 # make.jl: genera la documentación HTML del simulador con Documenter (portada, ejemplos, guía de uso y documentación técnica).
 # Lee docs/src/*.md y src/AbsorcionCore.jl (los ejemplos y las figuras de la portada se calculan al generar);
-# escribe docs/src/assets/galeria/ y docs/build/ (abrir build/index.html). En GitHub Actions además publica en gh-pages.
+# escribe docs/src/assets/{galeria,graficas,diagramas}/ y docs/build/ (abrir build/index.html). En GitHub Actions además publica en gh-pages.
 using Documenter, CairoMakie
 
 # Los ejemplos usan el núcleo del simulador tal cual
@@ -12,6 +12,12 @@ include(joinpath(@__DIR__, "galeria.jl"))
 Galeria.generar()
 occursin(Galeria.PRIMER, replace(read(joinpath(@__DIR__, "src", "index.md"), String), "\r\n" => "\n")) ||
     error("El código del primer cálculo de index.md no coincide con Galeria.PRIMER (docs/galeria.jl)")
+
+# Gráficas (CairoMakie) y diagramas (SVG) de la documentación técnica
+include(joinpath(@__DIR__, "graficas.jl"))
+Graficas.generar()
+include(joinpath(@__DIR__, "diagramas.jl"))
+Diagramas.generar()
 
 capitulos(dir) = sort([joinpath(dir, f) for f in readdir(joinpath(@__DIR__, "src", dir)) if endswith(f, ".md")])
 
@@ -49,6 +55,9 @@ makedocs(
     checkdocs = :none,
     warnonly = [:cross_references, :missing_docs],
 )
+
+# Los diagramas van dentro del HTML: así usan la fuente y los colores (claro u oscuro) de la página
+Diagramas.incrustar(joinpath(@__DIR__, "build"))
 
 # Solo en GitHub Actions: publica docs/build en la rama gh-pages (sin carpetas de versión)
 if get(ENV, "GITHUB_ACTIONS", "") == "true"

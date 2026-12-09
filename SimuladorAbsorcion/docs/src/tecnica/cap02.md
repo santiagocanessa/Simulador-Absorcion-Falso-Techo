@@ -79,6 +79,6 @@ con ``s\in\{0,1\}`` (multiplicar o no por ``\sin2\theta``). La cuadratura numér
 
 La figura 2.1 compara los dos pesos, normalizados como densidades de probabilidad en ``\theta``, con la distribución angular de la energía que llega a las placas durante la ventana del ``T_{30}``, obtenida con el trazado de rayos del aula 016 (sección [8.6](@ref cap-sec-rayos)). La distribución real se parece mucho más a Paris que al peso gaussiano antiguo: por eso los planes actuales usan Paris como objetivo del aula.
 
-![Figura](../assets/tecnica/fig02.svg)
+![Figura](../assets/graficas/pesos_angulares.png)
 
 *Figura 2.1. Pesos angulares del promedio del aula frente a la distribución de energía en el techo del trazado de rayos (aula 016, difusión del suelo ``s=0{,}5``). Todas las curvas tienen área unidad.*

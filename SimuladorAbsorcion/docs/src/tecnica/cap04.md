@@ -24,6 +24,10 @@ Así implementadas (`jcal_rho`, `jcal_K`), ``\rho_{\mathrm{eq}}`` y ``K_{\mathrm
 
 La función `jcal_equivalent_fluid_dp` devuelve la tripleta ``(\rho_{\mathrm{eq}},\ K_e,\ \phi_b)`` con ``K_e=\phi K_{\mathrm{eq}}`` (módulo del aire en el poro, sin ``1/\phi``) y ``\phi_b`` la porosidad que verá Biot. Esta distinción importa: la capa exacta de `CavAc` se construye con ``\rho=\rho_{\mathrm{eq}}`` y ``K=K_e/\phi_b`` (sección [7.6.4](@ref cap-sec-capa-exacta-core)).
 
+![Figura](../assets/graficas/jcal.png)
+
+*Figura 4.1. Densidad efectiva y módulo de compresibilidad JCAL del núcleo con los parámetros por defecto de la interfaz y el aire del aula, normalizados. A baja frecuencia domina la parte viscosa de ``\rho_{\mathrm{eq}}`` (``-\IM\rho_{\mathrm{eq}}\propto\sigma/\omega``) y ``K_{\mathrm{eq}}`` es isotermo; a alta frecuencia ``\phi\rho_{\mathrm{eq}}/\rho_0`` tiende a ``\alpha_\infty`` y ``\phi K_{\mathrm{eq}}`` a ``\gamma P_0`` (adiabático).*
+
 ### Parametrización usada por el optimizador
 
 Para que el ajuste trabaje con magnitudes adimensionales de orden uno, ``\Lambda``, ``\Lambda'`` y ``k_0'`` no se ajustan directamente sino a través de ``c_L``, ``r_L`` y ``r_K`` (`material_bulk`):

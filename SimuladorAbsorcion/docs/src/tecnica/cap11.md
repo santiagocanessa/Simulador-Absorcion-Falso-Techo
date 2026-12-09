@@ -2,6 +2,10 @@
 
 No hay una batería de tests formal ni linter. La verificación tiene tres piezas: el autotest del solver y del ajuste, el autotest del FEM y la comparación ajuste–FEM; la validación física es la predicción del aula 013.
 
+![Figura](../assets/diagramas/validacion.svg)
+
+*Figura 11.1. Las cuatro comprobaciones del proyecto, de la más interna a la más independiente. Las tres primeras verifican que el código resuelve bien sus ecuaciones; la cuarta valida el modelo frente a una medida que no se usó en el ajuste.*
+
 ## [11.1 Autotest del solver (`RUN=autotest`)](@id cap-sec-autotest)
 
 `autotest_fit.jl` se evalúa dentro del mismo módulo que el optimizador y usa sus símbolos. Cada comprobación se registra con un valor, una tolerancia y un nivel: **duro** (FALLO si se supera), **blando** (AVISO) o **informativo**. Un grupo que lanza una excepción se registra y no detiene el resto. Al final imprime un resumen por grupo, la lista de fallos y avisos, los valores informativos y escribe `autotest.csv` (`grupo, caso, valor, tol, estado`).

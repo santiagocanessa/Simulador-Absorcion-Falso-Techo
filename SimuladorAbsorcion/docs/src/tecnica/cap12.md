@@ -17,7 +17,7 @@ La interfaz principal es la GUI CImGui/ImPlot (`main_gui.jl`). El menú de termi
 
 `lanzar_gui.bat` ejecuta `julia +1.11 -t auto,1 --gcthreads=1 --project main_gui.jl` (un hilo interactivo para la ventana y el marcado del recolector en un solo hilo). Sin Julia instalada, `Iniciar simulador.bat` (raíz del repositorio) abre el asistente de `instalador/`, que descarga Julia portátil, prepara los entornos y lanza la GUI. `main_gui.jl` incluye `main.jl` y después, en este orden, `gui/nucleo.jl` (que debe ir primero), `gui/calculo.jl`, `gui/ajuste_fem.jl`, `gui/montecarlo.jl`, `gui/materiales.jl`, `gui/imagen.jl` y `src/absorcion_imgui.jl`.
 
-![Figura](../assets/tecnica/fig21.svg)
+![Figura](../assets/diagramas/gui.svg)
 
 *Arquitectura de la GUI: el trabajo largo nunca corre en el hilo de la ventana.*
 

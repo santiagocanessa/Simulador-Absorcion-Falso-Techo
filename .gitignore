@@ -9,3 +9,7 @@ SimuladorAbsorcion/imgui.ini
 # web de documentación generada (docs/make.jl y docs/galeria.jl)
 SimuladorAbsorcion/docs/build/
 SimuladorAbsorcion/docs/src/assets/galeria/
+
+# web de documentación generada (docs/make.jl, docs/galeria.jl, docs/graficas.jl y docs/diagramas.jl)
+SimuladorAbsorcion/docs/src/assets/graficas/
+SimuladorAbsorcion/docs/src/assets/diagramas/

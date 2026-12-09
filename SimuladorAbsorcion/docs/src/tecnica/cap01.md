@@ -16,9 +16,9 @@ Un **modelo de elementos finitos** independiente (capítulo [10](@ref cap-cap-fe
 
 La figura 1.1 resume cómo circulan los datos entre los programas. El flujo recomendado es: *residuo MC* ``\rightarrow`` *optimizador* ``\rightarrow`` *FEM* ``\rightarrow`` *validación en la otra aula*.
 
-![Figura](../assets/tecnica/fig01.svg)
+![Figura](../assets/diagramas/flujo_global.svg)
 
-*Figura 1.1. Flujo de datos entre los programas del proyecto. Los trapecios son datos de entrada, los rectángulos procesos y los rectángulos grises ficheros intermedios. Las flechas discontinuas son realimentaciones opcionales.*
+*Figura 1.1. Flujo de datos entre los programas del proyecto. Las cápsulas verdes son datos de entrada, las cajas azules programas y las grises ficheros intermedios; la caja discontinua es un análisis aparte. Las flechas discontinuas son realimentaciones opcionales.*
 
 ## 1.3 Organización del repositorio
 

@@ -62,7 +62,7 @@ así que ``u=0`` es el centro del rango (geométrico si es logarítmico) y el pa
 
 ## [9.3 Predicción (`predict`)](@id cap-sec-predict)
 
-![Figura](../assets/tecnica/fig15.svg)
+![Figura](../assets/diagramas/predict.svg)
 
 *Flujo de `predict`. Solo se construye el `bulk` que se va a usar (`need_a`, `need_f`).*
 
@@ -122,7 +122,7 @@ con ``W_{\mathrm{aula}}=1`` y ``W_{\mathrm{ficha}}`` por caso (`wset`). El segun
 
 ## 9.5 Algoritmo de ajuste (`fit`)
 
-![Figura](../assets/tecnica/fig16.svg)
+![Figura](../assets/diagramas/multiarranque.svg)
 
 *Ajuste multiarranque.*
 
@@ -137,7 +137,7 @@ Se consideran *equivalentes* los arranques con pérdida ``\le1{,}15\,\mathcal L^
 
 ## 9.6 Ejecución de un plan (`run_all`)
 
-![Figura](../assets/tecnica/fig17.svg)
+![Figura](../assets/diagramas/plan.svg)
 
 *Ejecución de un plan.*
 
@@ -268,7 +268,7 @@ Un plan JSON en `Resultados/Optimizador/planes/<nombre>.json` tiene `casos` (y o
 
 ### [9.10.4 Ciclo ajuste–FEM (`lanzar_ciclo`)](@id cap-sec-ciclo)
 
-![Figura](../assets/tecnica/fig18.svg)
+![Figura](../assets/diagramas/ciclo_fem.svg)
 
 *Ciclo de corrección con el FEM.*
 
@@ -276,7 +276,7 @@ Un plan JSON en `Resultados/Optimizador/planes/<nombre>.json` tiene `casos` (y o
 
 ## 9.11 Lanzador supervisado (`lanzar_plan.jl`)
 
-![Figura](../assets/tecnica/fig19.svg)
+![Figura](../assets/diagramas/supervisor.svg)
 
 *Supervisor de planes. En Windows un fallo nativo también sale con código 1: se distingue por el texto de la salida.*
 

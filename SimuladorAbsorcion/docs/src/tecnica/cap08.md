@@ -39,7 +39,7 @@ X=\frac{0{,}161V}{T_{30}}-4mV,\qquad \bar\alpha=1-e^{-X/S},\qquad
 
 ## [8.3 Monte Carlo del residuo, aula 016 (`mc_residuo_016.jl`)](@id cap-sec-mc-residuo)
 
-![Figura](../assets/tecnica/fig14.svg)
+![Figura](../assets/diagramas/mc_residuo.svg)
 
 *Flujo del Monte Carlo del residuo.*
 

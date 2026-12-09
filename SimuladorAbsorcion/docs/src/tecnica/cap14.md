@@ -1,5 +1,9 @@
 # 14. Resumen de ecuaciones clave
 
+![Figura](../assets/diagramas/cadena_modelo.svg)
+
+*Figura 14.1. Cadena del modelo, del aire a la absorción por banda, con el capítulo de cada pieza. El FEM no forma parte de la cadena: resuelve el mismo plenum por otra vía para comprobar el ajuste.*
+
 | **Pieza** | **Ecuación** |
 |:--- |:--- |
 | Fluido equivalente | ``k_c=\omega\sqrt{\rho_{\mathrm{eq}}/K_{\mathrm{eq}}}``, ``Z_c=\sqrt{\rho_{\mathrm{eq}}K_{\mathrm{eq}}}``, ecs. (4.1)–(4.3) |

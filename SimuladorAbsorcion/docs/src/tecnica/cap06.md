@@ -20,7 +20,7 @@ La ficha ISO 354 se calcula siempre con `:extended` (plenum continuo y vacío de
 
 La figura 6.1 dibuja qué significa cada opción. “Reacción local” quiere decir que cada punto de la superficie responde solo a la presión en ese punto: la onda dentro del medio va en vertical sea cual sea el ángulo de incidencia, como si el medio estuviera dividido en tubos estrechos. “Reacción extendida” quiere decir que la onda se refracta y viaja en oblicuo, con la misma ``k_x`` que la incidente.
 
-![Figura](../assets/tecnica/fig06.svg)
+![Figura](../assets/diagramas/reaccion.svg)
 
 *Figura 6.1. Tipos de reacción de `alpha_at_angle`. Las flechas indican la dirección de propagación dentro de la losa y del plenum. Con cavidad local cada compartimento solo admite ondas verticales, ``Z_{\mathrm{cav}}=-\ii Z_{0c}\cot(k_cd)`` para cualquier ``\theta``; con cavidad extendida la onda oblicua tiene un recorrido vertical más largo y la resonancia ``\lambda/4`` del plenum se desplaza hacia arriba a medida que crece ``\theta`` (``k_{zc}<k_c``). En el modelo de cavidad acoplada (capítulo [7](@ref cap-cap-cavac)) esta elección no existe: la cavidad se resuelve en 2D con su geometría real.*
 
@@ -117,7 +117,7 @@ d(s)=d_2+(d_A-d_2)\,g(s),\qquad
 
 La figura 6.2 muestra el techo real: un forjado reticular de casetones troncopiramidales y, colgado de los nervios, el falso techo de placas de ``600\times600`` mm sobre perfilería vista. Entre ambos queda el plenum, cuya profundidad varía en las dos direcciones del plano.
 
-![Figura](../assets/tecnica/fig07.svg)
+![Figura](../assets/diagramas/forjado.svg)
 
 *Figura 6.2. Techo real del aula (esquema; proporciones exageradas para que se vean los nervios). (a) Forjado reticular visto desde abajo: retícula de nervios y casetones troncopiramidales de boca ``a_b`` y fondo ``a_t``, con periodo ``M`` en las dos direcciones. (b) Conjunto cortado por el plano A–A: forjado, plenum, cuelgues y falso techo de placas porosas. Las profundidades se miden desde las placas: ``d_2`` hasta la cara inferior de los nervios y ``d_A`` hasta el fondo de los casetones.*
 
@@ -142,13 +142,13 @@ En ``d=d_2`` salta de 0 a ``f_v=1-(a_b/M)^2`` (toda la superficie bajo los nervi
 
 Es la función ``g(s)`` de (6.8) que corresponde a un casetón real. Sus pendientes en los extremos son ``g'(0)=\frac{a_b+a_t}{2a_b}<1`` y ``g'(1)=\frac{a_b+a_t}{2a_t}>1``: ligeramente convexa. Con la geometría de referencia (``f_v=0{,}15``, ``f_2=0{,}50``, es decir ``a_b/M=0{,}922`` y ``a_t/M=0{,}592``) las pendientes son 0,82 y 1,28; la rampa ``p=1`` se separa de (6.11) como mucho ``0{,}055`` (en profundidad normalizada) y la forma `:power` con ``p\approx1{,}15`` como mucho ``0{,}014``. La forma `:fit` con ``p=2`` es cóncava y se separa en sentido contrario. La figura 6.3 lo muestra.
 
-![Figura](../assets/tecnica/fig08.svg)
+![Figura](../assets/graficas/hipsometrica.png)
 
 *Figura 6.3. (a) Fracciones de área de un módulo del forjado: nervios (``f_v``), paredes inclinadas (``f_2``) y fondo del casetón. (b) Profundidad del plenum frente a la fracción de área acumulada para la geometría de referencia (``d_2=0{,}50`` m, ``d_A=0{,}86`` m, ``f_v=0{,}15``, ``f_2=0{,}50``): casetón real, rampa del modelo (``p=1``) y curva parabólica (``p=2``).*
 
 **Del corte geométrico al corte del modelo.**  La figura 6.4 compara tres secciones con la misma anchura de celda. El corte geométrico A–A (a) no sirve directamente: por el centro del casetón el nervio ocupa solo ``1-a_b/M\approx{}``8 % de la anchura y el fondo ``a_t/M\approx{}``59 %, mientras que en área son el 15 % y el 35 %. Los modelos 2D usan un **corte equivalente** (b) que reproduce la curva hipsométrica: la anchura de cada tramo es proporcional a su fracción de *área*, los nervios se reparten en los dos bordes de la celda (como en `CavAc` y en el FEM con `--mirror`) y la clave queda en el centro. El modelo de columnas (c) usa la misma distribución de profundidades pero separa el plenum en columnas estancas, sin comunicación lateral.
 
-![Figura](../assets/tecnica/fig09.svg)
+![Figura](../assets/diagramas/cortes.svg)
 
 *Figura 6.4. Tres secciones de la misma celda con la orientación real (forjado arriba, placas abajo; `CavAc` y el FEM la dibujan invertida, con ``y`` hacia el fondo). (a) Sección geométrica. (b) Sección equivalente por áreas de los modelos 2D, para ``f_v=0{,}15``, ``f_2=0{,}50`` y ``p=1``. (c) Columnas independientes: la misma distribución de profundidades, separadas por paredes rígidas ficticias, sin acoplamiento lateral.*
 
@@ -208,7 +208,7 @@ Si se pasa `dtheta_deg` (o `rule = :trapecio` en `CavAc`) se usa la regla del tr
 
 ## 6.4 Cálculo completo desde la interfaz (`compute_alpha`)
 
-![Figura](../assets/tecnica/fig10.svg)
+![Figura](../assets/diagramas/compute_alpha.svg)
 
 *Flujo de `compute_alpha`. La incidencia (`:normal`, `:oblicua`, `:ponderada`, `:difusa`) decide qué promedio se aplica en cada rama.*
 

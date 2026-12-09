@@ -20,7 +20,7 @@ La placa no se ve igual desde la cámara reverberante del fabricante que desde e
 
 Es la alternativa física a la película en paralelo, con parámetros medibles (una foto de la cara da ``\tau`` y ``b``; pesar la placa, ``m``). Una fracción ``\tau`` de la cara son rendijas (fisuras o poros de la piel) de anchura ``b`` y profundidad ``t`` que comunican el aire del aula con el núcleo poroso; el resto, ``1-\tau``, es piel densa pintada, estanca, que se mueve como una masa. Esta sección deduce el modelo entero: el flujo dentro de una rendija (solución de Stinson), el paso de una rendija a la cara completa, sus regímenes y límites, su equivalencia con la película en paralelo y cómo se integra en cada modelo de absorción.
 
-![Figura](../assets/tecnica/fig03.svg)
+![Figura](../assets/diagramas/cara_areas.svg)
 
 *Figura 5.1. Cara por áreas (sección transversal, no a escala). Rendijas de anchura ``b`` (en azul, con el perfil de velocidad de Poiseuille–Stinson) separadas por tramos de piel pintada; el periodo es ``a=b/\tau``. Las rendijas conducen el aire del aula al núcleo; la piel se mueve como un bloque.*
 
@@ -182,9 +182,9 @@ R_f\approx1504~\mathrm{Rayl}\approx3{,}9\,Z_0,\qquad m_s=160~\mathrm{g/m^2},\qqu
 
 La figura 5.2 muestra la misma impedancia en todo el espectro. Se ven las dos frecuencias características: ``f_c``, donde la piel deja de moverse y la parte real sube hasta la meseta ``R_f/Z_0``, y ``f_v``, donde la capa límite viscosa se hace más estrecha que la rendija y el modelo equivalente (Poiseuille) deja de valer. Entre medias la exacta y la equivalente casi coinciden; la diferencia que se abre en la parte imaginaria por encima de unos 3 kHz es la masa ``m_o`` y la inercia del aire de la rendija, que la película en paralelo no tiene.
 
-![Figura](../assets/tecnica/fig04.svg)
+![Figura](../assets/graficas/cara_zf.png)
 
-*Figura 5.2. Impedancia de la cara de fábrica del ejemplo (``\tau=0{,}60``, ``b=22~\mu``m, ``t=2`` mm, ``m=64`` g/m``^2``) frente a la frecuencia, normalizada por ``Z_0``. Por debajo de ``f_c`` manda la rama de la piel; por encima, la de las rendijas. ``f_v`` queda muy por encima del rango de interés: en él las rendijas están siempre en régimen viscoso.*
+*Figura 5.2. Impedancia de la cara de fábrica del ejemplo (``\tau=0{,}60``, ``b=22~\mu``m, ``t=2`` mm, ``m=64`` g/m``^2``, aire del aula a 21,5 °C y 93,7 kPa) frente a la frecuencia, normalizada por ``Z_0``. Las curvas se calculan con `cara_impedance` y `film_impedance` al generar la web. Por debajo de ``f_c`` manda la rama de la piel; por encima, la de las rendijas. ``f_v`` queda muy por encima del rango de interés: en él las rendijas están siempre en régimen viscoso.*
 
 ### 5.2.8 Cómo se integra en los modelos
 
@@ -200,7 +200,7 @@ La cara es un elemento en serie en la superficie del aula de la losa: ``p_{\math
 
 Por H1, ``Z_f`` es la misma para todos los armónicos, de modo que en cada modelo aparece exactamente en el mismo sitio:
 
-![Figura](../assets/tecnica/fig05.svg)
+![Figura](../assets/diagramas/cara_codigo.svg)
 
 *Recorrido de la cara por áreas por el código. Un solo punto de entrada (`film_impedance`) garantiza que la GUI, el optimizador y el FEM usan la misma ``Z_f``.*
 

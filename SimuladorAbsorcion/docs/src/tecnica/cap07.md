@@ -4,7 +4,7 @@ El modelo de columnas supone que cada punto del techo ve un plenum uniforme bajo
 
 ## [7.1 Geometría de la celda](@id cap-sec-cavac-geom)
 
-![Figura](../assets/tecnica/fig11.svg)
+![Figura](../assets/diagramas/celda_cavac.svg)
 
 *Figura 7.1. Celda periódica de `CavAc`. La capa superior ocupa toda la celda; el bolsillo (la zona bajo la clave y las paredes inclinadas) se discretiza en rebanadas horizontales cada vez más estrechas hacia el fondo. Las paredes de las rebanadas y el fondo son rígidos. ``y`` apunta hacia el fondo del plenum.*
 
@@ -111,7 +111,7 @@ donde ``Y_{\mathrm{aire}}`` es la admitancia vista desde el aula a través de la
 
 **Qué son los órdenes ``m``.**  Un techo periódico de periodo ``L`` no refleja solo en la dirección especular: cada periodo rehace el campo con un desfase, y la onda reflejada es la suma de los armónicos de Floquet ``e^{-\ii k_{xm}x}`` con ``k_{xm}=k\sin\theta+2\pi m/L`` (como una red de difracción). Cada armónico tiene que cumplir la ecuación de Helmholtz en el aula, ``k_{xm}^2+k_{ym}^2=k^2``. Si ``|k_{xm}|<k``, ``k_{ym}`` es real y el orden *propaga*: sale del techo con un ángulo ``\sin\theta_m=k_{xm}/k`` y se lleva energía. Si ``|k_{xm}|>k``, ``k_{ym}`` es imaginaria y el orden es *evanescente*: decae como ``e^{-|k_{ym}|y}`` al alejarse del techo y no transporta energía al aula, aunque sí participa en el acoplamiento de la losa con la cavidad. Por eso la suma de (7.9) solo recorre los órdenes propagantes. La figura 7.2 lo dibuja para un caso típico; la construcción del círculo de radio ``k`` es la forma rápida de ver qué órdenes propagan.
 
-![Figura](../assets/tecnica/fig12.svg)
+![Figura](../assets/diagramas/floquet.svg)
 
 *Figura 7.2. Armónicos de Floquet para ``L=0{,}8`` m (``L_p=0{,}4``), ``f=500`` Hz y ``\theta=45^\circ``: ``k=9{,}16`` rad/m, ``k\sin\theta=6{,}48`` rad/m y ``2\pi/L=7{,}85`` rad/m. Los ``k_{xm}`` forman un peine de paso ``2\pi/L`` que pasa por ``k\sin\theta``; propagan los que caen dentro del círculo de radio ``k`` (puntos llenos, ``m=0`` y ``m=-1``), y la altura del círculo sobre cada uno es su ``k_{ym}``. El orden ``m=-2`` (``k_{x,-2}=-9{,}23``) queda fuera por muy poco. Al bajar la frecuencia el círculo encoge y por debajo de ``f=c/(L(1+\sin\theta))\approx250`` Hz solo propaga el especular; al subirla entran más órdenes, y `modal_sizes` aumenta ``M_f`` para seguir incluyendo todos los propagantes y unos cuantos evanescentes.*
 
@@ -190,7 +190,7 @@ Sin bolsillo (``w`` vacío) los armónicos están desacoplados y basta ``M_f=0``
 
 ## 7.8 Caché y pool (`CCache`, `build_cache`, `get_cache`)
 
-![Figura](../assets/tecnica/fig13.svg)
+![Figura](../assets/diagramas/cache_cavac.svg)
 
 *Construcción y uso de la caché de la cavidad.*
 

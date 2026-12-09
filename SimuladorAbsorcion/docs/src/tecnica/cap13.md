@@ -53,6 +53,10 @@ julia +1.11 --project=docs docs/make.jl                        # escribe docs/bu
 
 ## 13.6 Flujo recomendado
 
+![Figura](../assets/diagramas/flujo_uso.svg)
+
+*Figura 13.1. Flujo recomendado, de la medida del aula a la comprobación en otra aula. Cada paso se detalla a continuación.*
+
 1. **Residuo**: página “Datos y Monte Carlo” ``\rightarrow`` paso 1, MC del residuo (Fitzroy–Kuttruff, ``T_{30}`` por posición, ``N\approx10^4``). Los CSV quedan en `Resultados/MonteCarloTecho/<carpeta>/`.
 2. **Ajuste**: plan `:conjunto` (cara por áreas, Paris). En el informe se revisan la ficha (6/6 bandas dentro), el residuo normalizado (``|r|\le1``), los parámetros pegados al límite y los arranques equivalentes.
 3. **Geometría**: plan `:geometria`, que arranca del mejor `:conjunto`.
