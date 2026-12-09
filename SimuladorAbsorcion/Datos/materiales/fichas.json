@@ -1,0 +1,28 @@
+[
+    {
+        "fabricante": "Armstrong",
+        "producto": "Tatra",
+        "alpha": [
+            0.4,
+            0.35,
+            0.5,
+            0.7,
+            0.7,
+            0.75
+        ],
+        "fuente": "Ficha técnica del fabricante (ISO 354), TFG cap. Ajuste. Ficha usada en el caso final (montaje E-600, ±7 %)."
+    },
+    {
+        "fabricante": "AMF Thermatex (modelo feinFresko)",
+        "producto": "Thermatex",
+        "alpha": [
+            0.45,
+            0.4,
+            0.5,
+            0.7,
+            0.8,
+            0.75
+        ],
+        "fuente": "Ficha técnica del fabricante (ISO 354), TFG cap. Ajuste. Solo en las dos primeras etapas del ajuste (media con Tatra, envolvente ±20 %)."
+    }
+]

@@ -1,0 +1,170 @@
+[
+    {
+        "alpha": [
+            0.02,
+            0.02,
+            0.03,
+            0.04,
+            0.05,
+            0.05
+        ],
+        "fuente": "TFG, tabla de absorción por octavas y scattering (Recuero; ventanas: Cox)",
+        "nombre": "Paredes (ladrillo revocado)",
+        "scattering": 0.35,
+        "notas": ""
+    },
+    {
+        "alpha": [
+            0.01,
+            0.01,
+            0.01,
+            0.02,
+            0.02,
+            0.01
+        ],
+        "fuente": "TFG, tabla de absorción por octavas y scattering (Recuero; ventanas: Cox)",
+        "nombre": "Suelo (cerámico/mármol)",
+        "scattering": 0.15,
+        "notas": ""
+    },
+    {
+        "alpha": [
+            0.25,
+            0.34,
+            0.18,
+            0.1,
+            0.1,
+            0.06
+        ],
+        "fuente": "TFG, tabla de absorción por octavas y scattering (Recuero; ventanas: Cox)",
+        "nombre": "Tarima (madera 0,3 cm, cámara 5 cm)",
+        "scattering": 0.15,
+        "notas": ""
+    },
+    {
+        "alpha": [
+            0.136,
+            0.136,
+            0.109,
+            0.086,
+            0.052,
+            0.044
+        ],
+        "fuente": "TFG, tabla de absorción por octavas y scattering (Recuero; ventanas: Cox)",
+        "nombre": "Puertas (madera + 20 % vidrio)",
+        "scattering": 0.25,
+        "notas": "Promedio ponderado madera/vidrio con un 20 % de vidrio."
+    },
+    {
+        "alpha": [
+            0.35,
+            0.22,
+            0.1,
+            0.12,
+            0.07,
+            0.04
+        ],
+        "fuente": "TFG, tabla de absorción por octavas y scattering (Recuero; ventanas: Cox)",
+        "nombre": "Ventanas (4 mm)",
+        "scattering": 0.15,
+        "notas": ""
+    },
+    {
+        "alpha": [
+            0.08,
+            0.12,
+            0.15,
+            0.17,
+            0.18,
+            0.2
+        ],
+        "fuente": "TFG, tabla de absorción por octavas y scattering (Recuero; ventanas: Cox)",
+        "nombre": "Sillas con mesas",
+        "scattering": 0.5,
+        "notas": ""
+    },
+    {
+        "alpha": [
+            0.01,
+            0.02,
+            0.02,
+            0.02,
+            0.02,
+            0.02
+        ],
+        "fuente": "TFG, tabla de absorción por octavas y scattering (Recuero; ventanas: Cox)",
+        "nombre": "Perfiles",
+        "scattering": null,
+        "notas": "Perfiles de aluminio en T de 24 mm (Johnston)."
+    },
+    {
+        "alpha": [
+            0.05,
+            0.05,
+            0.05,
+            0.05,
+            0.001,
+            0.001
+        ],
+        "fuente": "TFG, tabla de absorción por octavas y scattering (Recuero; ventanas: Cox)",
+        "nombre": "Luminarias",
+        "scattering": 0.35,
+        "notas": "Referencia de vidrio liso."
+    },
+    {
+        "alpha": [
+            0.391,
+            0.344,
+            0.482,
+            0.443,
+            0.322,
+            0.243
+        ],
+        "fuente": "TFG, tabla de absorción por octavas y scattering (Recuero; ventanas: Cox)",
+        "nombre": "Techo (caso final)",
+        "scattering": 0.15,
+        "notas": "Absorción del caso final del ajuste, usada en RAVEN y CadnaR. En el residuo el techo es la incógnita."
+    },
+    {
+        "alpha": [
+            0.01,
+            0.01,
+            0.01,
+            0.01,
+            0.01,
+            0.01
+        ],
+        "fuente": "Valores con los que se calcularon el residuo, el ajuste y la validación en la 013 (mc_residuo_016.jl, validacion_013_techo.jl)",
+        "nombre": "Suelo (cálculo del residuo)",
+        "scattering": 0.15,
+        "notas": "No coincide con la tabla del TFG; es el valor que reproduce sus resultados."
+    },
+    {
+        "alpha": [
+            0.136,
+            0.136,
+            0.109,
+            0.09,
+            0.052,
+            0.044
+        ],
+        "fuente": "Valores con los que se calcularon el residuo, el ajuste y la validación en la 013 (mc_residuo_016.jl, validacion_013_techo.jl)",
+        "nombre": "Puertas (cálculo del residuo)",
+        "scattering": 0.25,
+        "notas": "No coincide con la tabla del TFG; es el valor que reproduce sus resultados."
+    },
+    {
+        "alpha": [
+            0.3,
+            0.2,
+            0.1,
+            0.07,
+            0.05,
+            0.02
+        ],
+        "fuente": "Valores con los que se calcularon el residuo, el ajuste y la validación en la 013 (mc_residuo_016.jl, validacion_013_techo.jl)",
+        "nombre": "Ventanas (cálculo del residuo)",
+        "scattering": 0.15,
+        "notas": "No coincide con la tabla del TFG; es el valor que reproduce sus resultados."
+    }
+]

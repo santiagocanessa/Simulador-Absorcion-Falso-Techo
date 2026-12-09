@@ -1,0 +1,20 @@
+// Celda 2D del plenum generada por fem.jl
+SetFactory("Built-in");
+h = 0.012;
+Point(1) = {0, 0, 0, h};
+Point(2) = {1, 0, 0, h};
+Point(3) = {0, -0.4, 0, h};
+Point(4) = {1, -0.4, 0, h};
+Line(100) = {1, 2};
+Line(101) = {2, 4};
+Line(102) = {4, 3};
+Line(103) = {3, 1};
+Curve Loop(1) = {100, 101, 102, 103};
+Plane Surface(1) = {1};
+Physical Curve("panel", 1) = {100};
+Physical Curve("rigido", 2) = {101, 102};
+Physical Curve("simetria", 3) = {103};
+Physical Surface("aire", 4) = {1};
+Mesh.MeshSizeMax = 0.012;
+Mesh.MeshSizeMin = 0.003;
+Mesh.Algorithm = 6;

@@ -1,0 +1,208 @@
+[
+    {
+        "HR": 50,
+        "descripcion": "Aula de referencia del TFG (residuo, ajuste y caso final)",
+        "P": 93700,
+        "T_C": 21.5,
+        "nombre": "Aula 016",
+        "V": 354.375,
+        "dimensiones": "7,5 × 10,5 × 4,5 m",
+        "T30_tercios": [
+            1.43,
+            1.5,
+            1.66,
+            1.5,
+            1.31,
+            1.18,
+            1.1,
+            0.97,
+            0.98,
+            1.07,
+            1.18,
+            1.21,
+            1.24,
+            1.26,
+            1.2,
+            1.16,
+            1.13,
+            1.11
+        ],
+        "superficies": [
+            {
+                "S": 15.95,
+                "material": "Suelo (cálculo del residuo)",
+                "grupo_fk": "horizontal",
+                "nombre": "Suelo",
+                "techo": false,
+                "S_x": null
+            },
+            {
+                "S": 64.86,
+                "material": "",
+                "grupo_fk": "horizontal",
+                "nombre": "Techo",
+                "techo": true,
+                "S_x": null
+            },
+            {
+                "S": 164.37,
+                "material": "Paredes (ladrillo revocado)",
+                "grupo_fk": "pared",
+                "nombre": "Paredes",
+                "techo": false,
+                "S_x": 94.5
+            },
+            {
+                "S": 13.5,
+                "material": "Ventanas (cálculo del residuo)",
+                "grupo_fk": "pared",
+                "nombre": "Ventanas",
+                "techo": false,
+                "S_x": null
+            },
+            {
+                "S": 4.98,
+                "material": "Puertas (cálculo del residuo)",
+                "grupo_fk": "pared",
+                "nombre": "Puerta",
+                "techo": false,
+                "S_x": null
+            },
+            {
+                "S": 48.6,
+                "material": "Sillas con mesas",
+                "grupo_fk": "horizontal",
+                "nombre": "Sillas",
+                "techo": false,
+                "S_x": null
+            },
+            {
+                "S": 20.7,
+                "material": "Tarima (madera 0,3 cm, cámara 5 cm)",
+                "grupo_fk": "horizontal",
+                "nombre": "Tarima",
+                "techo": false,
+                "S_x": null
+            },
+            {
+                "S": 6.45,
+                "material": "Perfiles",
+                "grupo_fk": "horizontal",
+                "nombre": "Perfiles",
+                "techo": false,
+                "S_x": null
+            },
+            {
+                "S": 8.64,
+                "material": "Luminarias",
+                "grupo_fk": "horizontal",
+                "nombre": "Luminaria",
+                "techo": false,
+                "S_x": null
+            }
+        ]
+    },
+    {
+        "HR": 40,
+        "descripcion": "Aula de validación del TFG (V con la geometría real; techo bruto 157,5 m² = 131,87 de placas + 11,23 de perfiles + 14,4 de luminarias)",
+        "P": 93700,
+        "T_C": 20.5,
+        "nombre": "Aula 013",
+        "V": 724.5,
+        "dimensiones": "15 × 10,5 × 4,5 m",
+        "T30_tercios": [
+            1.49,
+            1.44,
+            1.71,
+            1.67,
+            1.45,
+            1.29,
+            1.16,
+            0.99,
+            1.06,
+            1.25,
+            1.27,
+            1.49,
+            1.58,
+            1.56,
+            1.49,
+            1.36,
+            1.24,
+            1.15
+        ],
+        "superficies": [
+            {
+                "S": 61,
+                "material": "Suelo (cálculo del residuo)",
+                "grupo_fk": "horizontal",
+                "nombre": "Suelo",
+                "techo": false,
+                "S_x": null
+            },
+            {
+                "S": 131.87,
+                "material": "",
+                "grupo_fk": "horizontal",
+                "nombre": "Techo",
+                "techo": true,
+                "S_x": null
+            },
+            {
+                "S": 214.39,
+                "material": "Paredes (ladrillo revocado)",
+                "grupo_fk": "pared",
+                "nombre": "Paredes",
+                "techo": false,
+                "S_x": 94.5
+            },
+            {
+                "S": 10.35,
+                "material": "Ventanas (cálculo del residuo)",
+                "grupo_fk": "pared",
+                "nombre": "Ventanas",
+                "techo": false,
+                "S_x": null
+            },
+            {
+                "S": 6.72,
+                "material": "Puertas (cálculo del residuo)",
+                "grupo_fk": "pared",
+                "nombre": "Puerta",
+                "techo": false,
+                "S_x": null
+            },
+            {
+                "S": 76.3,
+                "material": "Sillas con mesas",
+                "grupo_fk": "horizontal",
+                "nombre": "Sillas",
+                "techo": false,
+                "S_x": null
+            },
+            {
+                "S": 24.66,
+                "material": "Tarima (madera 0,3 cm, cámara 5 cm)",
+                "grupo_fk": "horizontal",
+                "nombre": "Tarima",
+                "techo": false,
+                "S_x": null
+            },
+            {
+                "S": 11.23,
+                "material": "Perfiles",
+                "grupo_fk": "horizontal",
+                "nombre": "Perfiles",
+                "techo": false,
+                "S_x": null
+            },
+            {
+                "S": 14.4,
+                "material": "Luminarias",
+                "grupo_fk": "horizontal",
+                "nombre": "Luminaria",
+                "techo": false,
+                "S_x": null
+            }
+        ]
+    }
+]

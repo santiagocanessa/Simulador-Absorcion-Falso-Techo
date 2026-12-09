@@ -1,0 +1,36 @@
+SIMULADOR DE ABSORCIÓN DE FALSO TECHO — CÓMO ARRANCARLO
+
+Requisitos: Windows 10 u 11 (64 bits), conexión a Internet la primera vez y unos 6 GB
+libres en el disco C:. No hace falta ser administrador ni instalar nada a mano.
+
+1. Descomprímelo primero, no funciona abriéndolo desde dentro del .zip.
+
+2. Haz doble clic en «Iniciar simulador.bat».
+   Si Windows muestra «Windows protegió su PC», pulsa «Más información» → «Ejecutar de
+   todas formas».
+
+3. La primera vez se abre un asistente. Pulsa «Instalar». Descarga Julia (el lenguaje
+   en que está escrito el simulador) y las librerías que usa: unos 3–4 GB, entre 20 y
+   45 minutos según la conexión. Al terminar, el simulador se abre solo.
+
+4. Las siguientes veces, «Iniciar simulador.bat» abre el simulador directamente.
+
+Al arrancar aparece una ventana negra («no cierres esta ventana»): es el motor de
+cálculo. Cerrarla cierra el simulador. La ventana del simulador tarda en torno a un
+minuto en aparecer.
+
+Si algo falla
+-------------
+- «instalador\Reparar o reinstalar.bat» abre siempre el asistente: «Reparar /
+  reinstalar» vuelve a comprobar e instalar lo que falte, y «Abrir registro» muestra
+  el detalle de lo que ha pasado.
+- Si el simulador se cierra con un error, la ventana negra se queda abierta con el
+  mensaje. Una captura de esa ventana, o el archivo de SimuladorAbsorcion\Logs\, ayuda a
+  saber qué ha pasado.
+- El simulador usa OpenGL: en máquinas virtuales o por escritorio remoto puede no abrir
+  la ventana.
+
+Dónde se instala y cómo quitarlo
+- Julia:      %LOCALAPPDATA%\SimuladorAbsorcion   (solo si no estaba ya instalada)
+- Librerías:  %USERPROFILE%\.julia
+Para desinstalarlo todo basta con borrar esas dos carpetas y la del simulador.

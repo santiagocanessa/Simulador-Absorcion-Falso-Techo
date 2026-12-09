@@ -1,0 +1,7 @@
+# Salidas generadas al usar el simulador
+SimuladorAbsorcion/Logs/
+SimuladorAbsorcion/Resultados/
+SimuladorAbsorcion/imgui.ini
+
+# Paquetes del release (se suben como asset en GitHub Releases, no al repo)
+*.zip
