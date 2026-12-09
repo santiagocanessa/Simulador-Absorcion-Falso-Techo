@@ -5,3 +5,7 @@ SimuladorAbsorcion/imgui.ini
 
 # Paquetes del release (se suben como asset en GitHub Releases, no al repo)
 *.zip
+
+# web de documentación generada (docs/make.jl y docs/galeria.jl)
+SimuladorAbsorcion/docs/build/
+SimuladorAbsorcion/docs/src/assets/galeria/

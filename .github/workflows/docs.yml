@@ -1,0 +1,39 @@
+# Construye la web de documentación (SimuladorAbsorcion/docs) y la publica en la rama gh-pages.
+name: Documentación
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "SimuladorAbsorcion/docs/**"
+      - "SimuladorAbsorcion/src/AbsorcionCore.jl"
+      - "SimuladorAbsorcion/src/double_porosity.jl"
+      - "SimuladorAbsorcion/src/cavidad_acoplada.jl"
+      - ".github/workflows/docs.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: docs
+  cancel-in-progress: true
+
+jobs:
+  docs:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: SimuladorAbsorcion
+    steps:
+      - uses: actions/checkout@v4
+      - uses: julia-actions/setup-julia@v2
+        with:
+          version: "1.11"
+      - uses: julia-actions/cache@v2
+      - name: Instalar dependencias
+        run: julia --project=docs -e "using Pkg; Pkg.instantiate()"
+      - name: Construir y publicar
+        run: julia --project=docs docs/make.jl
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
