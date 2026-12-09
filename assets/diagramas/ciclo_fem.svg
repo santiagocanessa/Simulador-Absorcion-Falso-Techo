@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="dg" viewBox="0 0 640.0 501.1" width="640.0" height="501.1" role="img">
+<style>.dg{font-family:Lato,"Helvetica Neue",Arial,sans-serif}
+.dg text{fill:var(--d-texto,#2e3440)}
+.dg .mono{font-family:JuliaMono,Consolas,"DejaVu Sans Mono",monospace;font-size:0.93em}
+.dg text.suave,.dg .suave{fill:var(--d-suave,#5a6270)}
+.dg .halo{paint-order:stroke;stroke:var(--d-fondo,#fff);stroke-width:4px;stroke-linejoin:round}
+.dg .proc{fill:var(--d-proc-f,#edf3fb);stroke:var(--d-proc-b,#4f80bd);stroke-width:1.3}
+.dg .datos{fill:var(--d-datos-f,#e9f5ec);stroke:var(--d-datos-b,#3c8d5a);stroke-width:1.3}
+.dg .dec{fill:var(--d-dec-f,#fdf1e3);stroke:var(--d-dec-b,#c0782a);stroke-width:1.3}
+.dg .arch{fill:var(--d-arch-f,#f3f4f6);stroke:var(--d-arch-b,#9aa1ab);stroke-width:1.3}
+.dg .arch-pliegue{fill:none;stroke:var(--d-arch-b,#9aa1ab);stroke-width:1.3}
+.dg .ext{fill:var(--d-ext-f,#f5eef8);stroke:var(--d-ext-b,#8e5ba8);stroke-width:1.3;stroke-dasharray:5 3}
+.dg .fin{fill:var(--d-fondo,#fff);stroke:var(--d-suave,#5a6270);stroke-width:1.3}
+.dg .linea{fill:none;stroke:var(--d-linea,#6b7380);stroke-width:1.5}
+.dg .disc{stroke-dasharray:6 4}
+.dg .punta{fill:var(--d-linea,#6b7380)}
+.dg .cota{fill:none;stroke:var(--d-suave,#5a6270);stroke-width:1}
+.dg .punta-cota{fill:var(--d-suave,#5a6270)}
+.dg .guia{fill:none;stroke:var(--d-suave,#5a6270);stroke-width:1;stroke-dasharray:2 3}
+.dg .borde{fill:none;stroke:var(--d-texto,#2e3440);stroke-width:1.2}
+.dg .aula{fill:var(--d-aula,#f1f5fb)}
+.dg .plenum{fill:var(--d-plenum,#e4eefa)}
+.dg .forjado{fill:var(--d-forjado,#c3c8cf)}
+.dg .forjado2{fill:var(--d-forjado2,#a7adb6)}
+.dg .forjado3{fill:var(--d-forjado3,#d9dde2)}
+.dg .losa{fill:var(--d-losa,#f4e6d2)}
+.dg .rayado{stroke:var(--d-losa-b,#c99a62);stroke-width:1.3}
+.dg .piel{fill:var(--d-piel,#aeb4bc)}
+.dg .rendija{fill:var(--d-rendija,#d4e6f7)}
+.dg .azul{fill:none;stroke:var(--d-azul,#1f5fa8);stroke-width:2}
+.dg .verde{fill:none;stroke:var(--d-verde,#2e8b57);stroke-width:2}
+.dg .rojo{fill:none;stroke:var(--d-rojo,#c0392b);stroke-width:2}
+.dg .gris{fill:none;stroke:var(--d-linea,#6b7380);stroke-width:2}
+.dg .p-azul{fill:var(--d-azul,#1f5fa8)}
+.dg .p-verde{fill:var(--d-verde,#2e8b57)}
+.dg .p-rojo{fill:var(--d-rojo,#c0392b)}
+.dg .p-gris{fill:var(--d-linea,#6b7380)}
+.dg text.t-azul{fill:var(--d-azul,#1f5fa8)}
+.dg text.t-verde{fill:var(--d-verde,#2e8b57)}
+.dg text.t-rojo{fill:var(--d-rojo,#c0392b)}
+.dg .rojo-disc{fill:none;stroke:var(--d-rojo,#c0392b);stroke-width:1.6;stroke-dasharray:7 4}
+.dg .tabique{fill:none;stroke:var(--d-linea,#6b7380);stroke-width:2}
+.dg .evan{fill:var(--d-evan,#fbe3c4)}
+.dg .punto{fill:var(--d-texto,#2e3440)}
+.dg .hueco{fill:var(--d-fondo,#fff);stroke:var(--d-texto,#2e3440);stroke-width:1.3}
+</style>
+<rect class="proc" x="80.0" y="10.0" width="400.0" height="36.8" rx="7.0"/>
+<text x="280.0" y="33.1" font-size="14.0" text-anchor="middle"><tspan class="mono">lanzar(plan)</tspan><tspan> → </tspan><tspan class="mono">fit_results_&lt;plan&gt;</tspan></text>
+<rect class="proc" x="80.0" y="70.8" width="400.0" height="55.5" rx="7.0"/>
+<text x="280.0" y="93.9" font-size="14.0" text-anchor="middle"><tspan class="mono">lanzar_fem_dir</tspan><tspan> (mejores casos la 1.ª vuelta,</tspan></text>
+<text x="280.0" y="112.7" font-size="14.0" text-anchor="middle"><tspan>después los corregidos)</tspan></text>
+<rect class="proc" x="80.0" y="150.3" width="400.0" height="55.5" rx="7.0"/>
+<text x="280.0" y="173.4" font-size="14.0" text-anchor="middle"><tspan class="mono">_error_rel</tspan><tspan>: max</tspan><tspan font-size="10.1" dy="3.6">b</tspan><tspan dy="-3.6"> |α</tspan><tspan font-size="10.1" dy="3.6">FEM</tspan><tspan dy="-3.6"> − </tspan><tspan font-style="italic">r</tspan><tspan>| / </tspan><tspan font-style="italic">r</tspan><tspan> por caso;</tspan></text>
+<text x="280.0" y="192.2" font-size="14.0" text-anchor="middle"><tspan>mínimo entre casos</tspan></text>
+<polygon class="dec" points="280.0,229.8 395.0,268.6 280.0,307.3 165.0,268.6"/>
+<text x="280.0" y="263.9" font-size="14.0" text-anchor="middle"><tspan>¿</tspan><tspan font-style="italic">e</tspan><tspan> &lt; tol o</tspan></text>
+<text x="280.0" y="282.7" font-size="14.0" text-anchor="middle"><tspan>última vuelta?</tspan></text>
+<rect class="fin" x="495.0" y="250.6" width="100.0" height="36.0" rx="18.0"/>
+<text x="545.0" y="273.3" font-size="14.0" text-anchor="middle"><tspan>fin</tspan></text>
+<rect class="proc" x="80.0" y="337.3" width="400.0" height="74.3" rx="7.0"/>
+<text x="280.0" y="360.5" font-size="14.0" text-anchor="middle"><tspan class="mono">set_fem_delta!(fem_delta.csv; amort)</tspan><tspan>:</tspan></text>
+<text x="280.0" y="379.2" font-size="14.0" text-anchor="middle"><tspan>δ</tspan><tspan font-size="10.1" dy="3.6">b</tspan><tspan dy="-3.6"> del FEM por caso y octava;</tspan></text>
+<text x="280.0" y="398.0" font-size="14.0" text-anchor="middle"><tspan class="mono">CASE_ONLY</tspan><tspan> = casos corregidos</tspan></text>
+<rect class="proc" x="80.0" y="435.6" width="400.0" height="55.5" rx="7.0"/>
+<text x="280.0" y="458.7" font-size="14.0" text-anchor="middle"><tspan class="mono">lanzar(plan; dir = …_fem&lt;v&gt;)</tspan></text>
+<text x="280.0" y="477.5" font-size="14.0" text-anchor="middle"><tspan>con objetivo </tspan><tspan font-style="italic">r̂</tspan><tspan> = </tspan><tspan font-style="italic">r</tspan><tspan> − δ</tspan><tspan font-size="10.1" dy="3.6">FEM</tspan></text>
+<path class="linea" d="M280.0,46.8 L280.0,63.8"/>
+<polygon class="punta" points="280.0,70.8 275.4,61.8 284.6,61.8"/>
+<path class="linea" d="M280.0,126.3 L280.0,143.3"/>
+<polygon class="punta" points="280.0,150.3 275.4,141.3 284.6,141.3"/>
+<path class="linea" d="M280.0,205.8 L280.0,222.8"/>
+<polygon class="punta" points="280.0,229.8 275.4,220.8 284.6,220.8"/>
+<path class="linea" d="M280.0,411.6 L280.0,428.6"/>
+<polygon class="punta" points="280.0,435.6 275.4,426.6 284.6,426.6"/>
+<path class="linea" d="M395.0,268.6 L488.0,268.6"/>
+<polygon class="punta" points="495.0,268.6 486.0,273.2 486.0,264.0"/>
+<text x="445.0" y="261.6" font-size="12.0" text-anchor="middle" class="suave halo"><tspan>sí</tspan></text>
+<path class="linea" d="M280.0,307.3 L280.0,330.3"/>
+<polygon class="punta" points="280.0,337.3 275.4,328.3 284.6,328.3"/>
+<text x="287.0" y="326.3" font-size="12.0" text-anchor="start" class="suave halo"><tspan>no</tspan></text>
+<path class="linea" d="M80.0,463.4 L48.0,463.4 Q40.0,463.4 40.0,455.4 L40.0,106.5 Q40.0,98.5 48.0,98.5 L73.0,98.5"/>
+<polygon class="punta" points="80.0,98.5 71.0,103.1 71.0,93.9"/>
+<text x="47.0" y="266.7" font-size="12.0" text-anchor="start" class="suave halo"><tspan>siguiente vuelta</tspan></text>
+</svg>

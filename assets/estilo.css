@@ -13,6 +13,57 @@
     --texto-suave: #a9b0bb;
 }
 
+/* diagramas SVG (docs/diagramas.jl): colores por tema; los valores por defecto están en cada SVG */
+.theme--documenter-dark {
+    --d-texto: #dfe3e8;
+    --d-suave: #a9b0bb;
+    --d-fondo: #1f2424;
+    --d-linea: #9aa3ad;
+    --d-proc-f: #1d2a3a;
+    --d-proc-b: #6ea8e8;
+    --d-datos-f: #1d3326;
+    --d-datos-b: #6cc28d;
+    --d-dec-f: #3a2c1c;
+    --d-dec-b: #e0a060;
+    --d-arch-f: #2a2e34;
+    --d-arch-b: #7d8590;
+    --d-ext-f: #2f2538;
+    --d-ext-b: #b58bd0;
+    --d-aula: #1c2633;
+    --d-plenum: #1b2b3d;
+    --d-forjado: #5d6570;
+    --d-forjado2: #48505a;
+    --d-forjado3: #737b86;
+    --d-losa: #4d3f2c;
+    --d-losa-b: #a7834f;
+    --d-piel: #6b737e;
+    --d-rendija: #24405e;
+    --d-azul: #6ea8e8;
+    --d-verde: #6cc28d;
+    --d-rojo: #e57368;
+    --d-evan: #5a4226;
+}
+#documenter .docs-main svg.dg {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 1.4rem auto 0.5rem auto;
+}
+#documenter .docs-main svg.dg + em {
+    display: block;
+    text-align: center;
+    font-size: 0.9em;
+    color: var(--texto-suave);
+    margin-bottom: 1.2rem;
+}
+
+/* gráficas de CairoMakie (docs/graficas.jl): se guardan al doble de resolución */
+#documenter .docs-main img[src*="assets/graficas/"] {
+    width: 760px;
+    background: #fff;
+    border-radius: 6px;
+}
+
 /* figuras centradas y pie de figura discreto */
 #documenter .docs-main img {
     display: block;

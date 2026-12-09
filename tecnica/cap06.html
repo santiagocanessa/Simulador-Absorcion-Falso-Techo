@@ -1,5 +1,140 @@
 <!DOCTYPE html>
-<html lang="es"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="referrer" content="no-referrer"/><title>6. Losa porosa sobre el plenum: modelo de columnas · Simulador de absorción</title><meta name="title" content="6. Losa porosa sobre el plenum: modelo de columnas · Simulador de absorción"/><meta property="og:title" content="6. Losa porosa sobre el plenum: modelo de columnas · Simulador de absorción"/><meta property="twitter:title" content="6. Losa porosa sobre el plenum: modelo de columnas · Simulador de absorción"/><meta name="description" content="Documentation for Simulador de absorción."/><meta property="og:description" content="Documentation for Simulador de absorción."/><meta property="twitter:description" content="Documentation for Simulador de absorción."/><script data-outdated-warner src="../assets/warner.js"></script><link href="https://cdnjs.cloudflare.com/ajax/libs/lato-font/3.0.0/css/lato-font.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/juliamono/0.63.2/juliamono.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/fontawesome.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/solid.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/brands.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.8/katex.min.css" rel="stylesheet" type="text/css"/><script>documenterBaseURL=".."</script><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.6/require.min.js" data-main="../assets/documenter.js"></script><script src="../search_index.js"></script><script src="../siteinfo.js"></script><script src="../../versions.js"></script><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../assets/themes/catppuccin-mocha.css" data-theme-name="catppuccin-mocha"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../assets/themes/catppuccin-macchiato.css" data-theme-name="catppuccin-macchiato"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../assets/themes/catppuccin-frappe.css" data-theme-name="catppuccin-frappe"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../assets/themes/catppuccin-latte.css" data-theme-name="catppuccin-latte"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../assets/themes/documenter-dark.css" data-theme-name="documenter-dark" data-theme-primary-dark/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../assets/themes/documenter-light.css" data-theme-name="documenter-light" data-theme-primary/><script src="../assets/themeswap.js"></script><link href="../assets/estilo.css" rel="stylesheet" type="text/css"/></head><body><div id="documenter"><nav class="docs-sidebar"><div class="docs-package-name"><span class="docs-autofit"><a href="../index.html">Simulador de absorción</a></span></div><button class="docs-search-query input is-rounded is-small is-clickable my-2 mx-auto py-1 px-2" id="documenter-search-query">Search docs (Ctrl + /)</button><ul class="docs-menu"><li><a class="tocitem" href="../index.html">Inicio</a></li><li><a class="tocitem" href="../ejemplos.html">Ejemplos</a></li><li><input class="collapse-toggle" id="menuitem-3" type="checkbox"/><label class="tocitem" for="menuitem-3"><span class="docs-label">Guía de uso</span><i class="docs-chevron"></i></label><ul class="collapsed"><li><a class="tocitem" href="../guia/guia01.html">1. Introducción</a></li><li><a class="tocitem" href="../guia/guia02.html">2. Instalación y arranque</a></li><li><a class="tocitem" href="../guia/guia03.html">3. La ventana del simulador</a></li><li><a class="tocitem" href="../guia/guia04.html">4. Datos de partida</a></li><li><a class="tocitem" href="../guia/guia05.html">5. Modelo de absorción</a></li><li><a class="tocitem" href="../guia/guia06.html">6. Optimizador</a></li><li><a class="tocitem" href="../guia/guia07.html">7. Resultados del ajuste</a></li><li><a class="tocitem" href="../guia/guia08.html">8. Validación FEM</a></li><li><a class="tocitem" href="../guia/guia09.html">9. Flujo completo para obtener los resultados del TFG</a></li><li><a class="tocitem" href="../guia/guia10.html">10. Problemas frecuentes</a></li></ul></li><li><input class="collapse-toggle" id="menuitem-4" type="checkbox" checked/><label class="tocitem" for="menuitem-4"><span class="docs-label">Documentación técnica</span><i class="docs-chevron"></i></label><ul class="collapsed"><li><a class="tocitem" href="cap01.html">1. Introducción</a></li><li><a class="tocitem" href="cap02.html">2. Convenciones y notación</a></li><li><a class="tocitem" href="cap03.html">3. El aire</a></li><li><a class="tocitem" href="cap04.html">4. Material poroso: JCAL, Biot y doble porosidad</a></li><li><a class="tocitem" href="cap05.html">5. La cara de la placa: película y cara por áreas</a></li><li class="is-active"><a class="tocitem" href="cap06.html">6. Losa porosa sobre el plenum: modelo de columnas</a><ul class="internal"><li><a class="tocitem" href="#cap-sec-alpha-at-angle"><span>6.1 Absorción a un ángulo (<code>alpha_at_angle</code>)</span></a></li><li><a class="tocitem" href="#cap-sec-perfil"><span>6.2 Perfil del plenum y mezcla de columnas</span></a></li><li><a class="tocitem" href="#cap-sec-cuadraturas"><span>6.3 Cuadraturas angulares</span></a></li><li><a class="tocitem" href="#6.4-Cálculo-completo-desde-la-interfaz-(compute_alpha)"><span>6.4 Cálculo completo desde la interfaz (<code>compute_alpha</code>)</span></a></li></ul></li><li><a class="tocitem" href="cap07.html">7. Cavidad acoplada 2D (<code>CavAc</code>)</a></li><li><a class="tocitem" href="cap08.html">8. El dato: residuo del techo y Monte Carlo</a></li><li><a class="tocitem" href="cap09.html">9. Optimizador conjunto (<code>fit_joint_v12.jl</code>)</a></li><li><a class="tocitem" href="cap10.html">10. Modelo de elementos finitos (<code>src/modos/</code>)</a></li><li><a class="tocitem" href="cap11.html">11. Verificación y validación</a></li><li><a class="tocitem" href="cap12.html">12. Interfaces</a></li><li><a class="tocitem" href="cap13.html">13. Uso práctico</a></li><li><a class="tocitem" href="cap14.html">14. Resumen de ecuaciones clave</a></li></ul></li></ul><div class="docs-version-selector field has-addons"><div class="control"><span class="docs-label button is-static is-size-7">Version</span></div><div class="docs-selector control is-expanded"><div class="select is-fullwidth is-size-7"><select id="documenter-version-selector"></select></div></div></div></nav><div class="docs-main"><header class="docs-navbar"><a class="docs-sidebar-button docs-navbar-link fa-solid fa-bars is-hidden-desktop" id="documenter-sidebar-button" href="#"></a><nav class="breadcrumb"><ul class="is-hidden-mobile"><li><a class="is-disabled">Documentación técnica</a></li><li class="is-active"><a href="cap06.html">6. Losa porosa sobre el plenum: modelo de columnas</a></li></ul><ul class="is-hidden-tablet"><li class="is-active"><a href="cap06.html">6. Losa porosa sobre el plenum: modelo de columnas</a></li></ul></nav><div class="docs-right"><a class="docs-navbar-link" href="https://github.com/smaque121/Simulador-Absorcion-Falso-Techo" title="View the repository on GitHub"><span class="docs-icon fa-brands"></span><span class="docs-label is-hidden-touch">GitHub</span></a><a class="docs-settings-button docs-navbar-link fa-solid fa-gear" id="documenter-settings-button" href="#" title="Settings"></a><a class="docs-article-toggle-button fa-solid fa-chevron-up" id="documenter-article-toggle-button" href="javascript:;" title="Collapse all docstrings"></a></div></header><article class="content" id="documenter-page"><h1 id="cap-cap-columnas"><a class="docs-heading-anchor" href="#cap-cap-columnas">6. Losa porosa sobre el plenum: modelo de columnas</a><a id="cap-cap-columnas-1"></a><a class="docs-heading-anchor-permalink" href="#cap-cap-columnas" title="Permalink"></a></h1><p>Este capítulo describe el modelo “rápido” de <code>AbsorcionCore</code>: la losa de Biot sobre una cavidad de profundidad <span>$d$</span> que se trata analíticamente, y la mezcla de varias profundidades por áreas (columnas independientes). Es el modelo de la ficha y el modelo del aula cuando la cavidad acoplada está desactivada.</p><h2 id="cap-sec-alpha-at-angle"><a class="docs-heading-anchor" href="#cap-sec-alpha-at-angle">6.1 Absorción a un ángulo (<code>alpha_at_angle</code>)</a><a id="cap-sec-alpha-at-angle-1"></a><a class="docs-heading-anchor-permalink" href="#cap-sec-alpha-at-angle" title="Permalink"></a></h2><h3 id="6.1.1-Tipos-de-reacción"><a class="docs-heading-anchor" href="#6.1.1-Tipos-de-reacción">6.1.1 Tipos de reacción</a><a id="6.1.1-Tipos-de-reacción-1"></a><a class="docs-heading-anchor-permalink" href="#6.1.1-Tipos-de-reacción" title="Permalink"></a></h3><p>El argumento <code>react</code> decide qué parte del sistema “ve” la componente tangencial <span>$k_x=k\sin\theta$</span>:</p><table><tr><th style="text-align: left"><code>react</code></th><th style="text-align: left"><strong>Losa porosa</strong></th><th style="text-align: left"><strong>Cavidad</strong></th></tr><tr><td style="text-align: left"><code>:local</code></td><td style="text-align: left"><span>$k_x=0$</span> (reacción local)</td><td style="text-align: left">normal: <span>$Z_{\mathrm{cav}}=-\ii Z_{0c}\cot(k_cd)$</span></td></tr><tr><td style="text-align: left"><code>:cavity_local</code> (defecto)</td><td style="text-align: left">extendida: <span>$k_{zj}=\sqrt{\delta_j^2-k_x^2}$</span></td><td style="text-align: left">normal (plenum tabicado): <span>$Z_{\mathrm{cav}}=-\ii Z_{0c}\cot(k_cd)$</span></td></tr><tr><td style="text-align: left"><code>:extended</code></td><td style="text-align: left">extendida</td><td style="text-align: left">extendida: <span>$Z_{\mathrm{cav}}=-\ii\dfrac{k_cZ_{0c}}{k_{zc}}\cot(k_{zc}d)$</span>, <span>$k_{zc}=\sqrt{k_c^2-k_x^2}$</span></td></tr></table><p><em>Tipos de reacción. <span>$k_c$</span> y <span>$Z_{0c}$</span> incluyen las pérdidas (3.11).</em></p><p>La ficha ISO 354 se calcula siempre con <code>:extended</code> (plenum continuo y vacío del montaje E-xxx); el aula en modelo de columnas, con <code>:cavity_local</code> (el plenum real está compartimentado por los nervios del forjado y por tabiques).</p><p>La figura 6.1 dibuja qué significa cada opción. “Reacción local” quiere decir que cada punto de la superficie responde solo a la presión en ese punto: la onda dentro del medio va en vertical sea cual sea el ángulo de incidencia, como si el medio estuviera dividido en tubos estrechos. “Reacción extendida” quiere decir que la onda se refracta y viaja en oblicuo, con la misma <span>$k_x$</span> que la incidente.</p><p><img src="../assets/tecnica/fig06.svg" alt="Figura"/></p><p><em>Figura 6.1. Tipos de reacción de <code>alpha_at_angle</code>. Las flechas indican la dirección de propagación dentro de la losa y del plenum. Con cavidad local cada compartimento solo admite ondas verticales, <span>$Z_{\mathrm{cav}}=-\ii Z_{0c}\cot(k_cd)$</span> para cualquier <span>$\theta$</span>; con cavidad extendida la onda oblicua tiene un recorrido vertical más largo y la resonancia <span>$\lambda/4$</span> del plenum se desplaza hacia arriba a medida que crece <span>$\theta$</span> (<span>$k_{zc}&lt;k_c$</span>). En el modelo de cavidad acoplada (capítulo <a href="cap07.html#cap-cap-cavac">7</a>) esta elección no existe: la cavidad se resuelve en 2D con su geometría real.</em></p><h3 id="6.1.2-Losa-de-Biot-sobre-la-cavidad:-sistema-4\\times4"><a class="docs-heading-anchor" href="#6.1.2-Losa-de-Biot-sobre-la-cavidad:-sistema-4\\times4">6.1.2 Losa de Biot sobre la cavidad: sistema <span>$4\times4$</span></a><a id="6.1.2-Losa-de-Biot-sobre-la-cavidad:-sistema-4\\times4-1"></a><a class="docs-heading-anchor-permalink" href="#6.1.2-Losa-de-Biot-sobre-la-cavidad:-sistema-4\\times4" title="Permalink"></a></h3><p>En la losa (espesor <span>$h$</span>, <span>$z=0$</span> en la cara de la cavidad, <span>$z=h$</span> en la cara del aula) el campo es la suma de las dos ondas de compresión en ambos sentidos, con números de onda verticales <span>$k_{zj}=\sqrt{\delta_j^2-k_x^2}$</span> y amplitudes <span>$(A_j,B_j)$</span> de la velocidad del esqueleto. Con</p><p class="math-container">\[c_j=\phi\mu_j+1-\phi,\qquad
+<html lang="es"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="referrer" content="no-referrer"/><title>6. Losa porosa sobre el plenum: modelo de columnas · Simulador de absorción</title><meta name="title" content="6. Losa porosa sobre el plenum: modelo de columnas · Simulador de absorción"/><meta property="og:title" content="6. Losa porosa sobre el plenum: modelo de columnas · Simulador de absorción"/><meta property="twitter:title" content="6. Losa porosa sobre el plenum: modelo de columnas · Simulador de absorción"/><meta name="description" content="Documentation for Simulador de absorción."/><meta property="og:description" content="Documentation for Simulador de absorción."/><meta property="twitter:description" content="Documentation for Simulador de absorción."/><script data-outdated-warner src="../assets/warner.js"></script><link href="https://cdnjs.cloudflare.com/ajax/libs/lato-font/3.0.0/css/lato-font.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/juliamono/0.63.2/juliamono.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/fontawesome.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/solid.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/brands.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.8/katex.min.css" rel="stylesheet" type="text/css"/><script>documenterBaseURL=".."</script><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.6/require.min.js" data-main="../assets/documenter.js"></script><script src="../search_index.js"></script><script src="../siteinfo.js"></script><script src="../../versions.js"></script><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../assets/themes/catppuccin-mocha.css" data-theme-name="catppuccin-mocha"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../assets/themes/catppuccin-macchiato.css" data-theme-name="catppuccin-macchiato"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../assets/themes/catppuccin-frappe.css" data-theme-name="catppuccin-frappe"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../assets/themes/catppuccin-latte.css" data-theme-name="catppuccin-latte"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../assets/themes/documenter-dark.css" data-theme-name="documenter-dark" data-theme-primary-dark/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../assets/themes/documenter-light.css" data-theme-name="documenter-light" data-theme-primary/><script src="../assets/themeswap.js"></script><link href="../assets/estilo.css" rel="stylesheet" type="text/css"/></head><body><div id="documenter"><nav class="docs-sidebar"><div class="docs-package-name"><span class="docs-autofit"><a href="../index.html">Simulador de absorción</a></span></div><button class="docs-search-query input is-rounded is-small is-clickable my-2 mx-auto py-1 px-2" id="documenter-search-query">Search docs (Ctrl + /)</button><ul class="docs-menu"><li><a class="tocitem" href="../index.html">Inicio</a></li><li><a class="tocitem" href="../ejemplos.html">Ejemplos</a></li><li><input class="collapse-toggle" id="menuitem-3" type="checkbox"/><label class="tocitem" for="menuitem-3"><span class="docs-label">Guía de uso</span><i class="docs-chevron"></i></label><ul class="collapsed"><li><a class="tocitem" href="../guia/guia01.html">1. Introducción</a></li><li><a class="tocitem" href="../guia/guia02.html">2. Instalación y arranque</a></li><li><a class="tocitem" href="../guia/guia03.html">3. La ventana del simulador</a></li><li><a class="tocitem" href="../guia/guia04.html">4. Datos de partida</a></li><li><a class="tocitem" href="../guia/guia05.html">5. Modelo de absorción</a></li><li><a class="tocitem" href="../guia/guia06.html">6. Optimizador</a></li><li><a class="tocitem" href="../guia/guia07.html">7. Resultados del ajuste</a></li><li><a class="tocitem" href="../guia/guia08.html">8. Validación FEM</a></li><li><a class="tocitem" href="../guia/guia09.html">9. Flujo completo para obtener los resultados del TFG</a></li><li><a class="tocitem" href="../guia/guia10.html">10. Problemas frecuentes</a></li></ul></li><li><input class="collapse-toggle" id="menuitem-4" type="checkbox" checked/><label class="tocitem" for="menuitem-4"><span class="docs-label">Documentación técnica</span><i class="docs-chevron"></i></label><ul class="collapsed"><li><a class="tocitem" href="cap01.html">1. Introducción</a></li><li><a class="tocitem" href="cap02.html">2. Convenciones y notación</a></li><li><a class="tocitem" href="cap03.html">3. El aire</a></li><li><a class="tocitem" href="cap04.html">4. Material poroso: JCAL, Biot y doble porosidad</a></li><li><a class="tocitem" href="cap05.html">5. La cara de la placa: película y cara por áreas</a></li><li class="is-active"><a class="tocitem" href="cap06.html">6. Losa porosa sobre el plenum: modelo de columnas</a><ul class="internal"><li><a class="tocitem" href="#cap-sec-alpha-at-angle"><span>6.1 Absorción a un ángulo (<code>alpha_at_angle</code>)</span></a></li><li><a class="tocitem" href="#cap-sec-perfil"><span>6.2 Perfil del plenum y mezcla de columnas</span></a></li><li><a class="tocitem" href="#cap-sec-cuadraturas"><span>6.3 Cuadraturas angulares</span></a></li><li><a class="tocitem" href="#6.4-Cálculo-completo-desde-la-interfaz-(compute_alpha)"><span>6.4 Cálculo completo desde la interfaz (<code>compute_alpha</code>)</span></a></li></ul></li><li><a class="tocitem" href="cap07.html">7. Cavidad acoplada 2D (<code>CavAc</code>)</a></li><li><a class="tocitem" href="cap08.html">8. El dato: residuo del techo y Monte Carlo</a></li><li><a class="tocitem" href="cap09.html">9. Optimizador conjunto (<code>fit_joint_v12.jl</code>)</a></li><li><a class="tocitem" href="cap10.html">10. Modelo de elementos finitos (<code>src/modos/</code>)</a></li><li><a class="tocitem" href="cap11.html">11. Verificación y validación</a></li><li><a class="tocitem" href="cap12.html">12. Interfaces</a></li><li><a class="tocitem" href="cap13.html">13. Uso práctico</a></li><li><a class="tocitem" href="cap14.html">14. Resumen de ecuaciones clave</a></li></ul></li></ul><div class="docs-version-selector field has-addons"><div class="control"><span class="docs-label button is-static is-size-7">Version</span></div><div class="docs-selector control is-expanded"><div class="select is-fullwidth is-size-7"><select id="documenter-version-selector"></select></div></div></div></nav><div class="docs-main"><header class="docs-navbar"><a class="docs-sidebar-button docs-navbar-link fa-solid fa-bars is-hidden-desktop" id="documenter-sidebar-button" href="#"></a><nav class="breadcrumb"><ul class="is-hidden-mobile"><li><a class="is-disabled">Documentación técnica</a></li><li class="is-active"><a href="cap06.html">6. Losa porosa sobre el plenum: modelo de columnas</a></li></ul><ul class="is-hidden-tablet"><li class="is-active"><a href="cap06.html">6. Losa porosa sobre el plenum: modelo de columnas</a></li></ul></nav><div class="docs-right"><a class="docs-navbar-link" href="https://github.com/smaque121/Simulador-Absorcion-Falso-Techo" title="View the repository on GitHub"><span class="docs-icon fa-brands"></span><span class="docs-label is-hidden-touch">GitHub</span></a><a class="docs-settings-button docs-navbar-link fa-solid fa-gear" id="documenter-settings-button" href="#" title="Settings"></a><a class="docs-article-toggle-button fa-solid fa-chevron-up" id="documenter-article-toggle-button" href="javascript:;" title="Collapse all docstrings"></a></div></header><article class="content" id="documenter-page"><h1 id="cap-cap-columnas"><a class="docs-heading-anchor" href="#cap-cap-columnas">6. Losa porosa sobre el plenum: modelo de columnas</a><a id="cap-cap-columnas-1"></a><a class="docs-heading-anchor-permalink" href="#cap-cap-columnas" title="Permalink"></a></h1><p>Este capítulo describe el modelo “rápido” de <code>AbsorcionCore</code>: la losa de Biot sobre una cavidad de profundidad <span>$d$</span> que se trata analíticamente, y la mezcla de varias profundidades por áreas (columnas independientes). Es el modelo de la ficha y el modelo del aula cuando la cavidad acoplada está desactivada.</p><h2 id="cap-sec-alpha-at-angle"><a class="docs-heading-anchor" href="#cap-sec-alpha-at-angle">6.1 Absorción a un ángulo (<code>alpha_at_angle</code>)</a><a id="cap-sec-alpha-at-angle-1"></a><a class="docs-heading-anchor-permalink" href="#cap-sec-alpha-at-angle" title="Permalink"></a></h2><h3 id="6.1.1-Tipos-de-reacción"><a class="docs-heading-anchor" href="#6.1.1-Tipos-de-reacción">6.1.1 Tipos de reacción</a><a id="6.1.1-Tipos-de-reacción-1"></a><a class="docs-heading-anchor-permalink" href="#6.1.1-Tipos-de-reacción" title="Permalink"></a></h3><p>El argumento <code>react</code> decide qué parte del sistema “ve” la componente tangencial <span>$k_x=k\sin\theta$</span>:</p><table><tr><th style="text-align: left"><code>react</code></th><th style="text-align: left"><strong>Losa porosa</strong></th><th style="text-align: left"><strong>Cavidad</strong></th></tr><tr><td style="text-align: left"><code>:local</code></td><td style="text-align: left"><span>$k_x=0$</span> (reacción local)</td><td style="text-align: left">normal: <span>$Z_{\mathrm{cav}}=-\ii Z_{0c}\cot(k_cd)$</span></td></tr><tr><td style="text-align: left"><code>:cavity_local</code> (defecto)</td><td style="text-align: left">extendida: <span>$k_{zj}=\sqrt{\delta_j^2-k_x^2}$</span></td><td style="text-align: left">normal (plenum tabicado): <span>$Z_{\mathrm{cav}}=-\ii Z_{0c}\cot(k_cd)$</span></td></tr><tr><td style="text-align: left"><code>:extended</code></td><td style="text-align: left">extendida</td><td style="text-align: left">extendida: <span>$Z_{\mathrm{cav}}=-\ii\dfrac{k_cZ_{0c}}{k_{zc}}\cot(k_{zc}d)$</span>, <span>$k_{zc}=\sqrt{k_c^2-k_x^2}$</span></td></tr></table><p><em>Tipos de reacción. <span>$k_c$</span> y <span>$Z_{0c}$</span> incluyen las pérdidas (3.11).</em></p><p>La ficha ISO 354 se calcula siempre con <code>:extended</code> (plenum continuo y vacío del montaje E-xxx); el aula en modelo de columnas, con <code>:cavity_local</code> (el plenum real está compartimentado por los nervios del forjado y por tabiques).</p><p>La figura 6.1 dibuja qué significa cada opción. “Reacción local” quiere decir que cada punto de la superficie responde solo a la presión en ese punto: la onda dentro del medio va en vertical sea cual sea el ángulo de incidencia, como si el medio estuviera dividido en tubos estrechos. “Reacción extendida” quiere decir que la onda se refracta y viaja en oblicuo, con la misma <span>$k_x$</span> que la incidente.</p><p><svg xmlns="http://www.w3.org/2000/svg" class="dg" viewBox="0 0 790.0 262.0" style="max-width:790.0px" role="img">
+<style>.dg{font-family:Lato,"Helvetica Neue",Arial,sans-serif}
+.dg text{fill:var(--d-texto,#2e3440)}
+.dg .mono{font-family:JuliaMono,Consolas,"DejaVu Sans Mono",monospace;font-size:0.93em}
+.dg text.suave,.dg .suave{fill:var(--d-suave,#5a6270)}
+.dg .halo{paint-order:stroke;stroke:var(--d-fondo,#fff);stroke-width:4px;stroke-linejoin:round}
+.dg .proc{fill:var(--d-proc-f,#edf3fb);stroke:var(--d-proc-b,#4f80bd);stroke-width:1.3}
+.dg .datos{fill:var(--d-datos-f,#e9f5ec);stroke:var(--d-datos-b,#3c8d5a);stroke-width:1.3}
+.dg .dec{fill:var(--d-dec-f,#fdf1e3);stroke:var(--d-dec-b,#c0782a);stroke-width:1.3}
+.dg .arch{fill:var(--d-arch-f,#f3f4f6);stroke:var(--d-arch-b,#9aa1ab);stroke-width:1.3}
+.dg .arch-pliegue{fill:none;stroke:var(--d-arch-b,#9aa1ab);stroke-width:1.3}
+.dg .ext{fill:var(--d-ext-f,#f5eef8);stroke:var(--d-ext-b,#8e5ba8);stroke-width:1.3;stroke-dasharray:5 3}
+.dg .fin{fill:var(--d-fondo,#fff);stroke:var(--d-suave,#5a6270);stroke-width:1.3}
+.dg .linea{fill:none;stroke:var(--d-linea,#6b7380);stroke-width:1.5}
+.dg .disc{stroke-dasharray:6 4}
+.dg .punta{fill:var(--d-linea,#6b7380)}
+.dg .cota{fill:none;stroke:var(--d-suave,#5a6270);stroke-width:1}
+.dg .punta-cota{fill:var(--d-suave,#5a6270)}
+.dg .guia{fill:none;stroke:var(--d-suave,#5a6270);stroke-width:1;stroke-dasharray:2 3}
+.dg .borde{fill:none;stroke:var(--d-texto,#2e3440);stroke-width:1.2}
+.dg .aula{fill:var(--d-aula,#f1f5fb)}
+.dg .plenum{fill:var(--d-plenum,#e4eefa)}
+.dg .forjado{fill:var(--d-forjado,#c3c8cf)}
+.dg .forjado2{fill:var(--d-forjado2,#a7adb6)}
+.dg .forjado3{fill:var(--d-forjado3,#d9dde2)}
+.dg .losa{fill:var(--d-losa,#f4e6d2)}
+.dg .rayado{stroke:var(--d-losa-b,#c99a62);stroke-width:1.3}
+.dg .piel{fill:var(--d-piel,#aeb4bc)}
+.dg .rendija{fill:var(--d-rendija,#d4e6f7)}
+.dg .azul{fill:none;stroke:var(--d-azul,#1f5fa8);stroke-width:2}
+.dg .verde{fill:none;stroke:var(--d-verde,#2e8b57);stroke-width:2}
+.dg .rojo{fill:none;stroke:var(--d-rojo,#c0392b);stroke-width:2}
+.dg .gris{fill:none;stroke:var(--d-linea,#6b7380);stroke-width:2}
+.dg .p-azul{fill:var(--d-azul,#1f5fa8)}
+.dg .p-verde{fill:var(--d-verde,#2e8b57)}
+.dg .p-rojo{fill:var(--d-rojo,#c0392b)}
+.dg .p-gris{fill:var(--d-linea,#6b7380)}
+.dg text.t-azul{fill:var(--d-azul,#1f5fa8)}
+.dg text.t-verde{fill:var(--d-verde,#2e8b57)}
+.dg text.t-rojo{fill:var(--d-rojo,#c0392b)}
+.dg .rojo-disc{fill:none;stroke:var(--d-rojo,#c0392b);stroke-width:1.6;stroke-dasharray:7 4}
+.dg .tabique{fill:none;stroke:var(--d-linea,#6b7380);stroke-width:2}
+.dg .evan{fill:var(--d-evan,#fbe3c4)}
+.dg .punto{fill:var(--d-texto,#2e3440)}
+.dg .hueco{fill:var(--d-fondo,#fff);stroke:var(--d-texto,#2e3440);stroke-width:1.3}
+</style>
+<defs><pattern id="ray-reaccion" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" class="losa"/><line x1="0" y1="0" x2="0" y2="7" class="rayado"/></pattern></defs>
+<rect class="aula" x="10.0" y="30.0" width="240.0" height="65.0"/>
+<rect class="" x="10.0" y="95.0" width="240.0" height="23.0" fill="url(#ray-reaccion)"/>
+<rect class="plenum" x="10.0" y="118.0" width="240.0" height="82.0"/>
+<rect class="forjado" x="10.0" y="200.0" width="240.0" height="8.0"/>
+<rect class="borde" x="10.0" y="95.0" width="240.0" height="113.0"/>
+<path class="borde" d="M10.0,118.0 L250.0,118.0"/>
+<text x="14.0" y="20.0" font-size="12.0" text-anchor="start"><tspan>incidente, θ</tspan></text>
+<path class="guia" d="M105.0,40.0 L105.0,95.0"/>
+<path class="gris" d="M35.0,36.0 L98.7,90.5"/>
+<polygon class="p-gris" points="104.0,95.0 94.2,92.6 100.1,85.7"/>
+<text x="244.0" y="66.1" font-size="12.0" text-anchor="end" class="suave"><tspan font-style="italic">k</tspan><tspan font-size="8.6" dy="3.1">x</tspan><tspan dy="-3.1"> = 0 en todo</tspan></text>
+<text x="244.0" y="110.0" font-size="11.5" text-anchor="end" class="halo"><tspan>losa</tspan></text>
+<text x="244.0" y="194.0" font-size="11.5" text-anchor="end" class="halo"><tspan>plenum</tspan></text>
+<path class="tabique" d="M58.0,118.0 L58.0,200.0"/>
+<path class="tabique" d="M106.0,118.0 L106.0,200.0"/>
+<path class="tabique" d="M154.0,118.0 L154.0,200.0"/>
+<path class="tabique" d="M202.0,118.0 L202.0,200.0"/>
+<path class="azul" d="M82.0,132.0 L82.0,187.0"/>
+<polygon class="p-azul" points="82.0,194.0 77.4,185.0 86.6,185.0"/>
+<polygon class="p-azul" points="82.0,125.0 86.6,134.0 77.4,134.0"/>
+<path class="azul" d="M130.0,132.0 L130.0,187.0"/>
+<polygon class="p-azul" points="130.0,194.0 125.4,185.0 134.6,185.0"/>
+<polygon class="p-azul" points="130.0,125.0 134.6,134.0 125.4,134.0"/>
+<path class="azul" d="M178.0,132.0 L178.0,187.0"/>
+<polygon class="p-azul" points="178.0,194.0 173.4,185.0 182.6,185.0"/>
+<polygon class="p-azul" points="178.0,125.0 182.6,134.0 173.4,134.0"/>
+<path class="azul" d="M82.0,97.0 L82.0,110.0"/>
+<polygon class="p-azul" points="82.0,117.0 77.4,108.0 86.6,108.0"/>
+<path class="azul" d="M130.0,97.0 L130.0,110.0"/>
+<polygon class="p-azul" points="130.0,117.0 125.4,108.0 134.6,108.0"/>
+<text x="130.0" y="230.0" font-size="14.0" text-anchor="middle"><tspan class="mono">:local</tspan></text>
+<text x="130.0" y="249.0" font-size="12.0" text-anchor="middle" class="suave"><tspan>losa local, cavidad local</tspan></text>
+<rect class="aula" x="280.0" y="30.0" width="240.0" height="65.0"/>
+<rect class="" x="280.0" y="95.0" width="240.0" height="23.0" fill="url(#ray-reaccion)"/>
+<rect class="plenum" x="280.0" y="118.0" width="240.0" height="82.0"/>
+<rect class="forjado" x="280.0" y="200.0" width="240.0" height="8.0"/>
+<rect class="borde" x="280.0" y="95.0" width="240.0" height="113.0"/>
+<path class="borde" d="M280.0,118.0 L520.0,118.0"/>
+<text x="284.0" y="20.0" font-size="12.0" text-anchor="start"><tspan>incidente, θ</tspan></text>
+<path class="guia" d="M375.0,40.0 L375.0,95.0"/>
+<path class="gris" d="M305.0,36.0 L368.7,90.5"/>
+<polygon class="p-gris" points="374.0,95.0 364.2,92.6 370.1,85.7"/>
+<text x="514.0" y="66.1" font-size="12.0" text-anchor="end" class="suave"><tspan>cavidad tabicada</tspan></text>
+<text x="514.0" y="110.0" font-size="11.5" text-anchor="end" class="halo"><tspan>losa</tspan></text>
+<text x="514.0" y="194.0" font-size="11.5" text-anchor="end" class="halo"><tspan>plenum</tspan></text>
+<path class="tabique" d="M328.0,118.0 L328.0,200.0"/>
+<path class="tabique" d="M376.0,118.0 L376.0,200.0"/>
+<path class="tabique" d="M424.0,118.0 L424.0,200.0"/>
+<path class="tabique" d="M472.0,118.0 L472.0,200.0"/>
+<path class="verde" d="M352.0,132.0 L352.0,187.0"/>
+<polygon class="p-verde" points="352.0,194.0 347.4,185.0 356.6,185.0"/>
+<polygon class="p-verde" points="352.0,125.0 356.6,134.0 347.4,134.0"/>
+<path class="verde" d="M400.0,132.0 L400.0,187.0"/>
+<polygon class="p-verde" points="400.0,194.0 395.4,185.0 404.6,185.0"/>
+<polygon class="p-verde" points="400.0,125.0 404.6,134.0 395.4,134.0"/>
+<path class="verde" d="M448.0,132.0 L448.0,187.0"/>
+<polygon class="p-verde" points="448.0,194.0 443.4,185.0 452.6,185.0"/>
+<polygon class="p-verde" points="448.0,125.0 452.6,134.0 443.4,134.0"/>
+<path class="verde" d="M376.0,97.0 L387.6,111.5"/>
+<polygon class="p-verde" points="392.0,117.0 382.8,112.8 390.0,107.1"/>
+<path class="verde" d="M404.0,97.0 L415.6,111.5"/>
+<polygon class="p-verde" points="420.0,117.0 410.8,112.8 418.0,107.1"/>
+<text x="400.0" y="230.0" font-size="14.0" text-anchor="middle"><tspan class="mono">:cavity_local</tspan><tspan> (por defecto)</tspan></text>
+<text x="400.0" y="249.0" font-size="12.0" text-anchor="middle" class="suave"><tspan>losa extendida, cavidad local: aula</tspan></text>
+<rect class="aula" x="550.0" y="30.0" width="240.0" height="65.0"/>
+<rect class="" x="550.0" y="95.0" width="240.0" height="23.0" fill="url(#ray-reaccion)"/>
+<rect class="plenum" x="550.0" y="118.0" width="240.0" height="82.0"/>
+<rect class="forjado" x="550.0" y="200.0" width="240.0" height="8.0"/>
+<rect class="borde" x="550.0" y="95.0" width="240.0" height="113.0"/>
+<path class="borde" d="M550.0,118.0 L790.0,118.0"/>
+<text x="554.0" y="20.0" font-size="12.0" text-anchor="start"><tspan>incidente, θ</tspan></text>
+<path class="guia" d="M645.0,40.0 L645.0,95.0"/>
+<path class="gris" d="M575.0,36.0 L638.7,90.5"/>
+<polygon class="p-gris" points="644.0,95.0 634.2,92.6 640.1,85.7"/>
+<text x="784.0" y="66.1" font-size="12.0" text-anchor="end" class="suave"><tspan>sin tabiques</tspan></text>
+<text x="784.0" y="110.0" font-size="11.5" text-anchor="end" class="halo"><tspan>losa</tspan></text>
+<text x="784.0" y="194.0" font-size="11.5" text-anchor="end" class="halo"><tspan>plenum</tspan></text>
+<path class="rojo" d="M646.0,97.0 L657.6,111.5"/>
+<polygon class="p-rojo" points="662.0,117.0 652.8,112.8 660.0,107.1"/>
+<path class="rojo" d="M674.0,97.0 L685.6,111.5"/>
+<polygon class="p-rojo" points="690.0,117.0 680.8,112.8 688.0,107.1"/>
+<path class="rojo" d="M564.0,122.0 L594.7,188.7 Q598.0,196.0 601.3,188.7 L628.7,129.3 Q632.0,122.0 635.3,129.3 L662.7,188.7 Q666.0,196.0 669.2,188.7 L695.2,130.4"/>
+<polygon class="p-rojo" points="698.0,124.0 698.5,134.1 690.1,130.4"/>
+<text x="746.0" y="146.2" font-size="11.5" text-anchor="middle" class="halo"><tspan font-style="italic">k</tspan><tspan font-size="8.3" dy="3.0">zc</tspan><tspan dy="-3.0"> =</tspan></text>
+<text x="746.0" y="161.6" font-size="11.5" text-anchor="middle" class="halo"><tspan>√(</tspan><tspan font-style="italic">k</tspan><tspan font-size="8.3" dy="3.0">c</tspan><tspan dy="-3.0">² − </tspan><tspan font-style="italic">k</tspan><tspan font-size="8.3" dy="3.0">x</tspan><tspan dy="-3.0">²)</tspan></text>
+<text x="670.0" y="230.0" font-size="14.0" text-anchor="middle"><tspan class="mono">:extended</tspan></text>
+<text x="670.0" y="249.0" font-size="12.0" text-anchor="middle" class="suave"><tspan>losa y cavidad extendidas: ficha</tspan></text>
+</svg>
+</p><p><em>Figura 6.1. Tipos de reacción de <code>alpha_at_angle</code>. Las flechas indican la dirección de propagación dentro de la losa y del plenum. Con cavidad local cada compartimento solo admite ondas verticales, <span>$Z_{\mathrm{cav}}=-\ii Z_{0c}\cot(k_cd)$</span> para cualquier <span>$\theta$</span>; con cavidad extendida la onda oblicua tiene un recorrido vertical más largo y la resonancia <span>$\lambda/4$</span> del plenum se desplaza hacia arriba a medida que crece <span>$\theta$</span> (<span>$k_{zc}&lt;k_c$</span>). En el modelo de cavidad acoplada (capítulo <a href="cap07.html#cap-cap-cavac">7</a>) esta elección no existe: la cavidad se resuelve en 2D con su geometría real.</em></p><h3 id="6.1.2-Losa-de-Biot-sobre-la-cavidad:-sistema-4\\times4"><a class="docs-heading-anchor" href="#6.1.2-Losa-de-Biot-sobre-la-cavidad:-sistema-4\\times4">6.1.2 Losa de Biot sobre la cavidad: sistema <span>$4\times4$</span></a><a id="6.1.2-Losa-de-Biot-sobre-la-cavidad:-sistema-4\\times4-1"></a><a class="docs-heading-anchor-permalink" href="#6.1.2-Losa-de-Biot-sobre-la-cavidad:-sistema-4\\times4" title="Permalink"></a></h3><p>En la losa (espesor <span>$h$</span>, <span>$z=0$</span> en la cara de la cavidad, <span>$z=h$</span> en la cara del aula) el campo es la suma de las dos ondas de compresión en ambos sentidos, con números de onda verticales <span>$k_{zj}=\sqrt{\delta_j^2-k_x^2}$</span> y amplitudes <span>$(A_j,B_j)$</span> de la velocidad del esqueleto. Con</p><p class="math-container">\[c_j=\phi\mu_j+1-\phi,\qquad
 g_j=Z_{js}-(1-\phi)Z_{jf}\mu_j,\qquad E_j=e^{\ii k_{zj}h}\]</p><p>(<span>$c_j$</span> es la velocidad total por unidad de velocidad del sólido), las cuatro condiciones de contorno, normalizadas a velocidad total unidad en la cara de la cavidad, son:</p><p class="math-container">\[\underbrace{\begin{pmatrix}
 			Z_{1s} &amp; -Z_{1s} &amp; Z_{2s} &amp; -Z_{2s}\\
 			Z_{1f}\mu_1 &amp; -Z_{1f}\mu_1 &amp; Z_{2f}\mu_2 &amp; -Z_{2f}\mu_2\\
@@ -17,6 +152,424 @@ f_v&amp;=1-\Bigl(\frac{a_b}{M}\Bigr)^2 &amp;&amp; \text{(bajo nervios)},\\
 	1-f_v-f_2&amp;=\Bigl(\frac{a_t}{M}\Bigr)^2 &amp;&amp; \text{(fondo del casetón, a } d_A),
 \end{align*}\]</p><p>con <span>$a_b$</span> y <span>$a_t$</span> los lados de la boca y del fondo del casetón. Sin medidas directas se barren valores típicos (plan <code>:geometria</code>).</p><p>La profundidad en la transición, con <span>$s\in[0,1]$</span> la coordenada a lo largo de ella, es</p><p class="math-container">\[d(s)=d_2+(d_A-d_2)\,g(s),\qquad
 	g(s)=\begin{cases}1-(1-s)^p &amp; \text{forma \texttt{:fit} (defecto: cóncava, sube rápido)},\\ s^p &amp; \text{forma \texttt{:power}},\end{cases}
-	\tag{6.8}\]</p><p><span>$p=1$</span> es una pared recta inclinada y <span>$p=2$</span> una curva parabólica.</p><h3 id="cap-sec-dibujos-geometria"><a class="docs-heading-anchor" href="#cap-sec-dibujos-geometria">6.2.2 Del forjado real al modelo: dibujos</a><a id="cap-sec-dibujos-geometria-1"></a><a class="docs-heading-anchor-permalink" href="#cap-sec-dibujos-geometria" title="Permalink"></a></h3><p>La figura 6.2 muestra el techo real: un forjado reticular de casetones troncopiramidales y, colgado de los nervios, el falso techo de placas de <span>$600\times600$</span> mm sobre perfilería vista. Entre ambos queda el plenum, cuya profundidad varía en las dos direcciones del plano.</p><p><img src="../assets/tecnica/fig07.svg" alt="Figura"/></p><p><em>Figura 6.2. Techo real del aula (esquema; proporciones exageradas para que se vean los nervios). (a) Forjado reticular visto desde abajo: retícula de nervios y casetones troncopiramidales de boca <span>$a_b$</span> y fondo <span>$a_t$</span>, con periodo <span>$M$</span> en las dos direcciones. (b) Conjunto cortado por el plano A–A: forjado, plenum, cuelgues y falso techo de placas porosas. Las profundidades se miden desde las placas: <span>$d_2$</span> hasta la cara inferior de los nervios y <span>$d_A$</span> hasta el fondo de los casetones.</em></p><p><strong>Distribución de profundidades por área.</strong>  Lo que ve la onda que entra por las placas no es la forma exacta del casetón sino, en primera aproximación, <em>qué fracción del techo tiene encima cada profundidad de aire</em>. Se define la curva hipsométrica del plenum</p><p class="math-container">\[A(d)=\frac{\text{área en planta con profundidad}\le d}{M^2},\qquad 0\le A\le 1 .\]</p><p>En un casetón troncopiramidal de paredes rectas, la sección horizontal a una profundidad <span>$d\in[d_2,d_A]$</span> es un cuadrado de lado</p><p class="math-container">\[a(d)=a_b-(a_b-a_t)\,\frac{d-d_2}{d_A-d_2},\qquad\text{así que}\qquad A(d)=1-\frac{a(d)^2}{M^2}.\]</p><p>En <span>$d=d_2$</span> salta de 0 a <span>$f_v=1-(a_b/M)^2$</span> (toda la superficie bajo los nervios) y en <span>$d=d_A$</span> llega a <span>$f_v+f_2=1-(a_t/M)^2$</span>; el resto, <span>$1-f_v-f_2$</span>, está exactamente a <span>$d_A$</span>. Invirtiendo con la coordenada normalizada de la transición <span>$s=(A-f_v)/f_2\in[0,1]$</span>:</p><p class="math-container">\[\boxed{g_{\mathrm{casetón}}(s)=\frac{d-d_2}{d_A-d_2}=\frac{a_b-\sqrt{a_b^2-(a_b^2-a_t^2)\,s}}{a_b-a_t}}
-	\tag{6.11}\]</p><p>Es la función <span>$g(s)$</span> de (6.8) que corresponde a un casetón real. Sus pendientes en los extremos son <span>$g&#39;(0)=\frac{a_b+a_t}{2a_b}&lt;1$</span> y <span>$g&#39;(1)=\frac{a_b+a_t}{2a_t}&gt;1$</span>: ligeramente convexa. Con la geometría de referencia (<span>$f_v=0{,}15$</span>, <span>$f_2=0{,}50$</span>, es decir <span>$a_b/M=0{,}922$</span> y <span>$a_t/M=0{,}592$</span>) las pendientes son 0,82 y 1,28; la rampa <span>$p=1$</span> se separa de (6.11) como mucho <span>$0{,}055$</span> (en profundidad normalizada) y la forma <code>:power</code> con <span>$p\approx1{,}15$</span> como mucho <span>$0{,}014$</span>. La forma <code>:fit</code> con <span>$p=2$</span> es cóncava y se separa en sentido contrario. La figura 6.3 lo muestra.</p><p><img src="../assets/tecnica/fig08.svg" alt="Figura"/></p><p><em>Figura 6.3. (a) Fracciones de área de un módulo del forjado: nervios (<span>$f_v$</span>), paredes inclinadas (<span>$f_2$</span>) y fondo del casetón. (b) Profundidad del plenum frente a la fracción de área acumulada para la geometría de referencia (<span>$d_2=0{,}50$</span> m, <span>$d_A=0{,}86$</span> m, <span>$f_v=0{,}15$</span>, <span>$f_2=0{,}50$</span>): casetón real, rampa del modelo (<span>$p=1$</span>) y curva parabólica (<span>$p=2$</span>).</em></p><p><strong>Del corte geométrico al corte del modelo.</strong>  La figura 6.4 compara tres secciones con la misma anchura de celda. El corte geométrico A–A (a) no sirve directamente: por el centro del casetón el nervio ocupa solo <span>$1-a_b/M\approx{}$</span>8 % de la anchura y el fondo <span>$a_t/M\approx{}$</span>59 %, mientras que en área son el 15 % y el 35 %. Los modelos 2D usan un <strong>corte equivalente</strong> (b) que reproduce la curva hipsométrica: la anchura de cada tramo es proporcional a su fracción de <em>área</em>, los nervios se reparten en los dos bordes de la celda (como en <code>CavAc</code> y en el FEM con <code>--mirror</code>) y la clave queda en el centro. El modelo de columnas (c) usa la misma distribución de profundidades pero separa el plenum en columnas estancas, sin comunicación lateral.</p><p><img src="../assets/tecnica/fig09.svg" alt="Figura"/></p><p><em>Figura 6.4. Tres secciones de la misma celda con la orientación real (forjado arriba, placas abajo; <code>CavAc</code> y el FEM la dibujan invertida, con <span>$y$</span> hacia el fondo). (a) Sección geométrica. (b) Sección equivalente por áreas de los modelos 2D, para <span>$f_v=0{,}15$</span>, <span>$f_2=0{,}50$</span> y <span>$p=1$</span>. (c) Columnas independientes: la misma distribución de profundidades, separadas por paredes rígidas ficticias, sin acoplamiento lateral.</em></p><div class="admonition is-warning" id="Limitación-del-paso-3D-\\rightarrow-2D-110335ec53b728e1"><header class="admonition-header">Limitación del paso 3D ``\rightarrow`` 2D<a class="admonition-anchor" href="#Limitación-del-paso-3D-\\rightarrow-2D-110335ec53b728e1" title="Permalink"></a></header><div class="admonition-body"><p>El corte equivalente conserva la distribución de profundidades por área, pero no la conectividad: en el forjado real cada casetón está cerrado por nervios en sus cuatro lados, mientras que en la celda 2D los nervios son franjas infinitas en la dirección perpendicular al dibujo. El acoplamiento lateral que calcula <code>CavAc</code> es el de una sola dirección. Las hipótesis de nervio compartido y de borde (<code>Ext</code>) y la elección de <span>$L_p$</span> son las palancas disponibles para compensarlo.</p></div></div><h3 id="6.2.3-Columnas-independientes-(depth_profile)"><a class="docs-heading-anchor" href="#6.2.3-Columnas-independientes-(depth_profile)">6.2.3 Columnas independientes (<code>depth_profile</code>)</a><a id="6.2.3-Columnas-independientes-(depth_profile)-1"></a><a class="docs-heading-anchor-permalink" href="#6.2.3-Columnas-independientes-(depth_profile)" title="Permalink"></a></h3><p>En el modelo de columnas cada fracción del techo ve un plenum uniforme de su profundidad y las absorciones se suman por áreas:</p><p class="math-container">\[\boxed{\alpha=\sum_j w_j\,\alpha\bigl(d_j\bigr)}
-	\tag{6.12}\]</p><p><code>depth_profile(dA, f2, d2, fv; p)</code> devuelve los pares <span>$(d_j,w_j)$</span>:</p><ul><li><span>$(d_A,\ 1-f_v-f_2)$</span> bajo la clave; <span>$(d_2,\ f_v)$</span> bajo el nervio (<span>$d_2\leftarrow\min(d_2,d_A)$</span>);</li><li>la transición se integra con Gauss–Legendre de 4 puntos en <span>$t\in[0,1]$</span>: <span>$d=d_2+(d_A-d_2)\bigl(1-(1-t_k)^p\bigr)$</span>, peso <span>$f_2w_k$</span>, con <span>$t_k=\tfrac12\mp\tfrac12\{0{,}8611363116;\ 0{,}3399810436\}$</span> y <span>$w_k=\tfrac12\{0{,}3478548451;\ 0{,}6521451549\}$</span>;</li><li>los pesos se normalizan a suma 1; si <span>$f_2\le10^{-4}$</span> y <span>$f_v\le10^{-4}$</span> se devuelve solo <span>$(d_A,1)$</span>.</li></ul><p>El optimizador tiene su propia copia con tres formas (<code>PROFILE</code>): <code>:curve</code> (la anterior), <code>:ramp</code> (Simpson de 3 puntos en una rampa lineal, pesos <span>$1/6,4/6,1/6$</span>) y <code>:discrete</code> (dos escalones <span>$(d_A,1-f_2)$</span>, <span>$(d_2,f_2)$</span>).</p><h2 id="cap-sec-cuadraturas"><a class="docs-heading-anchor" href="#cap-sec-cuadraturas">6.3 Cuadraturas angulares</a><a id="cap-sec-cuadraturas-1"></a><a class="docs-heading-anchor-permalink" href="#cap-sec-cuadraturas" title="Permalink"></a></h2><h3 id="6.3.1-Gauss–Legendre-compuesto"><a class="docs-heading-anchor" href="#6.3.1-Gauss–Legendre-compuesto">6.3.1 Gauss–Legendre compuesto</a><a id="6.3.1-Gauss–Legendre-compuesto-1"></a><a class="docs-heading-anchor-permalink" href="#6.3.1-Gauss–Legendre-compuesto" title="Permalink"></a></h3><p><code>CavAc.gauss_legendre01(n)</code> obtiene los nodos y pesos de Gauss–Legendre en <span>$[0,1]$</span> por el método de Golub–Welsch: autovalores de la matriz de Jacobi simétrica tridiagonal con diagonal nula y subdiagonal <span>$\beta_k=k/\sqrt{4k^2-1}$</span>; los nodos son <span>$(\lambda_i+1)/2$</span> y los pesos el cuadrado de la primera componente de cada autovector. Se guardan en una caché protegida por un cerrojo. <code>composite_gl(a, b; npan, order)</code> reparte <span>$[a,b]$</span> en <code>npan</code> paneles de <code>order</code> nodos (los pesos suman <span>$b-a$</span>).</p><h3 id="6.3.2-Paris-como-media-uniforme-en-u\\sin2\\theta"><a class="docs-heading-anchor" href="#6.3.2-Paris-como-media-uniforme-en-u\\sin2\\theta">6.3.2 Paris como media uniforme en <span>$u=\sin^2\theta$</span></a><a id="6.3.2-Paris-como-media-uniforme-en-u\\sin2\\theta-1"></a><a class="docs-heading-anchor-permalink" href="#6.3.2-Paris-como-media-uniforme-en-u\\sin2\\theta" title="Permalink"></a></h3><p>Como <span>$\sin\theta\cos\theta\,\dd\theta=\tfrac12\dd(\sin^2\theta)$</span>, el promedio de Paris (2.2) es una <strong>media uniforme</strong> en <span>$u=\sin^2\theta\in[0,\sin^2\theta_{\max}]$</span>:</p><p class="math-container">\[\bar\alpha_{\mathrm P}=\frac{1}{u_{\max}}\int_0^{u_{\max}}\alpha\bigl(\arcsin\sqrt u\bigr)\dd u\approx\sum_i \frac{w_i}{u_{\max}}\,\alpha(\theta_i),\qquad \theta_i=\arcsin\sqrt{u_i}.\]</p><p><code>paris_rule(thmax; npan, order)</code> aplica Gauss–Legendre compuesto en <span>$u$</span> y devuelve los <span>$\theta_i$</span> en grados y pesos que suman 1. Esto evita el peso <span>$\sin2\theta$</span>, que se anula en los extremos y desperdicia nodos con la regla del trapecio.</p><h3 id="6.3.3-Promedio-ponderado"><a class="docs-heading-anchor" href="#6.3.3-Promedio-ponderado">6.3.3 Promedio ponderado</a><a id="6.3.3-Promedio-ponderado-1"></a><a class="docs-heading-anchor-permalink" href="#6.3.3-Promedio-ponderado" title="Permalink"></a></h3><p><code>weighted_rule</code> aplica Gauss–Legendre compuesto en <span>$\theta\in[\theta_{\min},\theta_{\max}]$</span>; los pesos se multiplican por <span>$w(\theta)$</span> de (2.3) y se normaliza por su suma.</p><h3 id="6.3.4-Número-de-paneles-automático-(auto_panels)"><a class="docs-heading-anchor" href="#6.3.4-Número-de-paneles-automático-(auto_panels)">6.3.4 Número de paneles automático (<code>auto_panels</code>)</a><a id="6.3.4-Número-de-paneles-automático-(auto_panels)-1"></a><a class="docs-heading-anchor-permalink" href="#6.3.4-Número-de-paneles-automático-(auto_panels)" title="Permalink"></a></h3><p>Con reacción extendida <span>$\alpha(\theta)$</span> oscila con la fase <span>$k d\cos\theta$</span> del plenum. La variación de fase entre los extremos del intervalo a la frecuencia máxima es <span>$\Delta\varphi=2\pi f_{\max}d\,|\cos\theta_{lo}-\cos\theta_{hi}|/c_0$</span>, y se exige como mucho <span>$\pi$</span> radianes por panel (unos 8 nodos por oscilación):</p><p class="math-container">\[n_{\mathrm{pan}}=\max\Bigl(n_{\min},\ \Bigl\lceil\frac{\Delta\varphi}{\pi}\Bigr\rceil\Bigr).\]</p><p>Con reacción local o sin plenum basta <span>$n_{\min}$</span> (<code>alpha_weighted</code>: <span>$\lceil(\theta_{\max}-\theta_{\min})/20^\circ\rceil$</span>; <code>alpha_diffuse</code>: 3). Con 4 nodos por panel, la reacción local necesita 8–16 ángulos frente a unos 300 de la regla del trapecio antigua.</p><h3 id="6.3.5-Regla-del-trapecio-(compatibilidad)"><a class="docs-heading-anchor" href="#6.3.5-Regla-del-trapecio-(compatibilidad)">6.3.5 Regla del trapecio (compatibilidad)</a><a id="6.3.5-Regla-del-trapecio-(compatibilidad)-1"></a><a class="docs-heading-anchor-permalink" href="#6.3.5-Regla-del-trapecio-(compatibilidad)" title="Permalink"></a></h3><p>Si se pasa <code>dtheta_deg</code> (o <code>rule = :trapecio</code> en <code>CavAc</code>) se usa la regla del trapecio con paso fijo sobre <span>$w(\theta)$</span> (o <span>$\sin\theta\cos\theta$</span> para Paris), descartando nodos de peso <span>$&lt;10^{-4}w_{\max}$</span>. El optimizador la usa en el modelo de columnas y en la ficha (paso <span>$2^\circ$</span>); en la cavidad acoplada usa Gauss (<code>FIT_RULE=gauss</code>).</p><h2 id="6.4-Cálculo-completo-desde-la-interfaz-(compute_alpha)"><a class="docs-heading-anchor" href="#6.4-Cálculo-completo-desde-la-interfaz-(compute_alpha)">6.4 Cálculo completo desde la interfaz (<code>compute_alpha</code>)</a><a id="6.4-Cálculo-completo-desde-la-interfaz-(compute_alpha)-1"></a><a class="docs-heading-anchor-permalink" href="#6.4-Cálculo-completo-desde-la-interfaz-(compute_alpha)" title="Permalink"></a></h2><p><img src="../assets/tecnica/fig10.svg" alt="Figura"/></p><p><em>Flujo de <code>compute_alpha</code>. La incidencia (<code>:normal</code>, <code>:oblicua</code>, <code>:ponderada</code>, <code>:difusa</code>) decide qué promedio se aplica en cada rama.</em></p><p>Los campos de la interfaz se agrupan en <code>MATERIAL_FIELDS</code>, <code>SKELETON_FIELDS</code>, <code>ANGLE_FIELDS</code>, <code>MIX_FIELDS</code>, <code>COUPLED_FIELDS</code>, <code>SIMULATION_FIELDS</code> y <code>DP_FIELDS</code>; cada entrada es (clave, etiqueta, valor por defecto) y <code>default_params()</code> construye la <code>NamedTuple</code> inicial, que luego se modifica con <code>merge</code>. <code>film_de_params(p)</code> traduce <code>film_par</code> (1/0) a <code>:paralelo</code>/<code>:serie</code>; los JSON antiguos sin esa clave quedan en serie. <code>titulo(p, dp)</code> genera el texto descriptivo del cálculo.</p></article><nav class="docs-footer"><a class="docs-footer-prevpage" href="cap05.html">« 5. La cara de la placa: película y cara por áreas</a><a class="docs-footer-nextpage" href="cap07.html">7. Cavidad acoplada 2D (<code>CavAc</code>) »</a><div class="flexbox-break"></div><p class="footer-message">Simulador de absorción de un falso techo poroso · TFG de Santiago Martín Canessa</p></nav></div><div class="modal" id="documenter-settings"><div class="modal-background"></div><div class="modal-card"><header class="modal-card-head"><p class="modal-card-title">Settings</p><button class="delete"></button></header><section class="modal-card-body"><p><label class="label">Theme</label><div class="select"><select id="documenter-themepicker"><option value="auto">Automatic (OS)</option><option value="documenter-light">documenter-light</option><option value="documenter-dark">documenter-dark</option><option value="catppuccin-latte">catppuccin-latte</option><option value="catppuccin-frappe">catppuccin-frappe</option><option value="catppuccin-macchiato">catppuccin-macchiato</option><option value="catppuccin-mocha">catppuccin-mocha</option></select></div></p><hr/><p>This document was generated with <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> version 1.20.0 on <span class="colophon-date" title="Wednesday 9 December 2026 17:27">Wednesday 9 December 2026</span>. Using Julia version 1.11.9.</p></section><footer class="modal-card-foot"></footer></div></div></div></body></html>
+	\tag{6.8}\]</p><p><span>$p=1$</span> es una pared recta inclinada y <span>$p=2$</span> una curva parabólica.</p><h3 id="cap-sec-dibujos-geometria"><a class="docs-heading-anchor" href="#cap-sec-dibujos-geometria">6.2.2 Del forjado real al modelo: dibujos</a><a id="cap-sec-dibujos-geometria-1"></a><a class="docs-heading-anchor-permalink" href="#cap-sec-dibujos-geometria" title="Permalink"></a></h3><p>La figura 6.2 muestra el techo real: un forjado reticular de casetones troncopiramidales y, colgado de los nervios, el falso techo de placas de <span>$600\times600$</span> mm sobre perfilería vista. Entre ambos queda el plenum, cuya profundidad varía en las dos direcciones del plano.</p><p><svg xmlns="http://www.w3.org/2000/svg" class="dg" viewBox="0 0 760.0 742.0" style="max-width:760.0px" role="img">
+<style>.dg{font-family:Lato,"Helvetica Neue",Arial,sans-serif}
+.dg text{fill:var(--d-texto,#2e3440)}
+.dg .mono{font-family:JuliaMono,Consolas,"DejaVu Sans Mono",monospace;font-size:0.93em}
+.dg text.suave,.dg .suave{fill:var(--d-suave,#5a6270)}
+.dg .halo{paint-order:stroke;stroke:var(--d-fondo,#fff);stroke-width:4px;stroke-linejoin:round}
+.dg .proc{fill:var(--d-proc-f,#edf3fb);stroke:var(--d-proc-b,#4f80bd);stroke-width:1.3}
+.dg .datos{fill:var(--d-datos-f,#e9f5ec);stroke:var(--d-datos-b,#3c8d5a);stroke-width:1.3}
+.dg .dec{fill:var(--d-dec-f,#fdf1e3);stroke:var(--d-dec-b,#c0782a);stroke-width:1.3}
+.dg .arch{fill:var(--d-arch-f,#f3f4f6);stroke:var(--d-arch-b,#9aa1ab);stroke-width:1.3}
+.dg .arch-pliegue{fill:none;stroke:var(--d-arch-b,#9aa1ab);stroke-width:1.3}
+.dg .ext{fill:var(--d-ext-f,#f5eef8);stroke:var(--d-ext-b,#8e5ba8);stroke-width:1.3;stroke-dasharray:5 3}
+.dg .fin{fill:var(--d-fondo,#fff);stroke:var(--d-suave,#5a6270);stroke-width:1.3}
+.dg .linea{fill:none;stroke:var(--d-linea,#6b7380);stroke-width:1.5}
+.dg .disc{stroke-dasharray:6 4}
+.dg .punta{fill:var(--d-linea,#6b7380)}
+.dg .cota{fill:none;stroke:var(--d-suave,#5a6270);stroke-width:1}
+.dg .punta-cota{fill:var(--d-suave,#5a6270)}
+.dg .guia{fill:none;stroke:var(--d-suave,#5a6270);stroke-width:1;stroke-dasharray:2 3}
+.dg .borde{fill:none;stroke:var(--d-texto,#2e3440);stroke-width:1.2}
+.dg .aula{fill:var(--d-aula,#f1f5fb)}
+.dg .plenum{fill:var(--d-plenum,#e4eefa)}
+.dg .forjado{fill:var(--d-forjado,#c3c8cf)}
+.dg .forjado2{fill:var(--d-forjado2,#a7adb6)}
+.dg .forjado3{fill:var(--d-forjado3,#d9dde2)}
+.dg .losa{fill:var(--d-losa,#f4e6d2)}
+.dg .rayado{stroke:var(--d-losa-b,#c99a62);stroke-width:1.3}
+.dg .piel{fill:var(--d-piel,#aeb4bc)}
+.dg .rendija{fill:var(--d-rendija,#d4e6f7)}
+.dg .azul{fill:none;stroke:var(--d-azul,#1f5fa8);stroke-width:2}
+.dg .verde{fill:none;stroke:var(--d-verde,#2e8b57);stroke-width:2}
+.dg .rojo{fill:none;stroke:var(--d-rojo,#c0392b);stroke-width:2}
+.dg .gris{fill:none;stroke:var(--d-linea,#6b7380);stroke-width:2}
+.dg .p-azul{fill:var(--d-azul,#1f5fa8)}
+.dg .p-verde{fill:var(--d-verde,#2e8b57)}
+.dg .p-rojo{fill:var(--d-rojo,#c0392b)}
+.dg .p-gris{fill:var(--d-linea,#6b7380)}
+.dg text.t-azul{fill:var(--d-azul,#1f5fa8)}
+.dg text.t-verde{fill:var(--d-verde,#2e8b57)}
+.dg text.t-rojo{fill:var(--d-rojo,#c0392b)}
+.dg .rojo-disc{fill:none;stroke:var(--d-rojo,#c0392b);stroke-width:1.6;stroke-dasharray:7 4}
+.dg .tabique{fill:none;stroke:var(--d-linea,#6b7380);stroke-width:2}
+.dg .evan{fill:var(--d-evan,#fbe3c4)}
+.dg .punto{fill:var(--d-texto,#2e3440)}
+.dg .hueco{fill:var(--d-fondo,#fff);stroke:var(--d-texto,#2e3440);stroke-width:1.3}
+</style>
+<rect class="forjado2" x="225.0" y="40.0" width="312.0" height="234.0"/>
+<polygon class="forjado" points="235.9,50.9 292.1,50.9 279.6,63.4 248.4,63.4"/>
+<polygon class="forjado" points="292.1,50.9 292.1,107.1 279.6,94.6 279.6,63.4"/>
+<polygon class="forjado" points="292.1,107.1 235.9,107.1 248.4,94.6 279.6,94.6"/>
+<polygon class="forjado" points="235.9,107.1 235.9,50.9 248.4,63.4 248.4,94.6"/>
+<polygon class="forjado3" points="248.4,63.4 279.6,63.4 279.6,94.6 248.4,94.6"/>
+<path class="cota" d="M235.9,50.9 L248.4,63.4 M292.1,50.9 L279.6,63.4 M292.1,107.1 L279.6,94.6 M235.9,107.1 L248.4,94.6"/>
+<rect class="cota" x="235.9" y="50.9" width="56.2" height="56.2"/>
+<polygon class="forjado" points="235.9,128.9 292.1,128.9 279.6,141.4 248.4,141.4"/>
+<polygon class="forjado" points="292.1,128.9 292.1,185.1 279.6,172.6 279.6,141.4"/>
+<polygon class="forjado" points="292.1,185.1 235.9,185.1 248.4,172.6 279.6,172.6"/>
+<polygon class="forjado" points="235.9,185.1 235.9,128.9 248.4,141.4 248.4,172.6"/>
+<polygon class="forjado3" points="248.4,141.4 279.6,141.4 279.6,172.6 248.4,172.6"/>
+<path class="cota" d="M235.9,128.9 L248.4,141.4 M292.1,128.9 L279.6,141.4 M292.1,185.1 L279.6,172.6 M235.9,185.1 L248.4,172.6"/>
+<rect class="cota" x="235.9" y="128.9" width="56.2" height="56.2"/>
+<polygon class="forjado" points="235.9,206.9 292.1,206.9 279.6,219.4 248.4,219.4"/>
+<polygon class="forjado" points="292.1,206.9 292.1,263.1 279.6,250.6 279.6,219.4"/>
+<polygon class="forjado" points="292.1,263.1 235.9,263.1 248.4,250.6 279.6,250.6"/>
+<polygon class="forjado" points="235.9,263.1 235.9,206.9 248.4,219.4 248.4,250.6"/>
+<polygon class="forjado3" points="248.4,219.4 279.6,219.4 279.6,250.6 248.4,250.6"/>
+<path class="cota" d="M235.9,206.9 L248.4,219.4 M292.1,206.9 L279.6,219.4 M292.1,263.1 L279.6,250.6 M235.9,263.1 L248.4,250.6"/>
+<rect class="cota" x="235.9" y="206.9" width="56.2" height="56.2"/>
+<polygon class="forjado" points="313.9,50.9 370.1,50.9 357.6,63.4 326.4,63.4"/>
+<polygon class="forjado" points="370.1,50.9 370.1,107.1 357.6,94.6 357.6,63.4"/>
+<polygon class="forjado" points="370.1,107.1 313.9,107.1 326.4,94.6 357.6,94.6"/>
+<polygon class="forjado" points="313.9,107.1 313.9,50.9 326.4,63.4 326.4,94.6"/>
+<polygon class="forjado3" points="326.4,63.4 357.6,63.4 357.6,94.6 326.4,94.6"/>
+<path class="cota" d="M313.9,50.9 L326.4,63.4 M370.1,50.9 L357.6,63.4 M370.1,107.1 L357.6,94.6 M313.9,107.1 L326.4,94.6"/>
+<rect class="cota" x="313.9" y="50.9" width="56.2" height="56.2"/>
+<polygon class="forjado" points="313.9,128.9 370.1,128.9 357.6,141.4 326.4,141.4"/>
+<polygon class="forjado" points="370.1,128.9 370.1,185.1 357.6,172.6 357.6,141.4"/>
+<polygon class="forjado" points="370.1,185.1 313.9,185.1 326.4,172.6 357.6,172.6"/>
+<polygon class="forjado" points="313.9,185.1 313.9,128.9 326.4,141.4 326.4,172.6"/>
+<polygon class="forjado3" points="326.4,141.4 357.6,141.4 357.6,172.6 326.4,172.6"/>
+<path class="cota" d="M313.9,128.9 L326.4,141.4 M370.1,128.9 L357.6,141.4 M370.1,185.1 L357.6,172.6 M313.9,185.1 L326.4,172.6"/>
+<rect class="cota" x="313.9" y="128.9" width="56.2" height="56.2"/>
+<polygon class="forjado" points="313.9,206.9 370.1,206.9 357.6,219.4 326.4,219.4"/>
+<polygon class="forjado" points="370.1,206.9 370.1,263.1 357.6,250.6 357.6,219.4"/>
+<polygon class="forjado" points="370.1,263.1 313.9,263.1 326.4,250.6 357.6,250.6"/>
+<polygon class="forjado" points="313.9,263.1 313.9,206.9 326.4,219.4 326.4,250.6"/>
+<polygon class="forjado3" points="326.4,219.4 357.6,219.4 357.6,250.6 326.4,250.6"/>
+<path class="cota" d="M313.9,206.9 L326.4,219.4 M370.1,206.9 L357.6,219.4 M370.1,263.1 L357.6,250.6 M313.9,263.1 L326.4,250.6"/>
+<rect class="cota" x="313.9" y="206.9" width="56.2" height="56.2"/>
+<polygon class="forjado" points="391.9,50.9 448.1,50.9 435.6,63.4 404.4,63.4"/>
+<polygon class="forjado" points="448.1,50.9 448.1,107.1 435.6,94.6 435.6,63.4"/>
+<polygon class="forjado" points="448.1,107.1 391.9,107.1 404.4,94.6 435.6,94.6"/>
+<polygon class="forjado" points="391.9,107.1 391.9,50.9 404.4,63.4 404.4,94.6"/>
+<polygon class="forjado3" points="404.4,63.4 435.6,63.4 435.6,94.6 404.4,94.6"/>
+<path class="cota" d="M391.9,50.9 L404.4,63.4 M448.1,50.9 L435.6,63.4 M448.1,107.1 L435.6,94.6 M391.9,107.1 L404.4,94.6"/>
+<rect class="cota" x="391.9" y="50.9" width="56.2" height="56.2"/>
+<polygon class="forjado" points="391.9,128.9 448.1,128.9 435.6,141.4 404.4,141.4"/>
+<polygon class="forjado" points="448.1,128.9 448.1,185.1 435.6,172.6 435.6,141.4"/>
+<polygon class="forjado" points="448.1,185.1 391.9,185.1 404.4,172.6 435.6,172.6"/>
+<polygon class="forjado" points="391.9,185.1 391.9,128.9 404.4,141.4 404.4,172.6"/>
+<polygon class="forjado3" points="404.4,141.4 435.6,141.4 435.6,172.6 404.4,172.6"/>
+<path class="cota" d="M391.9,128.9 L404.4,141.4 M448.1,128.9 L435.6,141.4 M448.1,185.1 L435.6,172.6 M391.9,185.1 L404.4,172.6"/>
+<rect class="cota" x="391.9" y="128.9" width="56.2" height="56.2"/>
+<polygon class="forjado" points="391.9,206.9 448.1,206.9 435.6,219.4 404.4,219.4"/>
+<polygon class="forjado" points="448.1,206.9 448.1,263.1 435.6,250.6 435.6,219.4"/>
+<polygon class="forjado" points="448.1,263.1 391.9,263.1 404.4,250.6 435.6,250.6"/>
+<polygon class="forjado" points="391.9,263.1 391.9,206.9 404.4,219.4 404.4,250.6"/>
+<polygon class="forjado3" points="404.4,219.4 435.6,219.4 435.6,250.6 404.4,250.6"/>
+<path class="cota" d="M391.9,206.9 L404.4,219.4 M448.1,206.9 L435.6,219.4 M448.1,263.1 L435.6,250.6 M391.9,263.1 L404.4,250.6"/>
+<rect class="cota" x="391.9" y="206.9" width="56.2" height="56.2"/>
+<polygon class="forjado" points="469.9,50.9 526.1,50.9 513.6,63.4 482.4,63.4"/>
+<polygon class="forjado" points="526.1,50.9 526.1,107.1 513.6,94.6 513.6,63.4"/>
+<polygon class="forjado" points="526.1,107.1 469.9,107.1 482.4,94.6 513.6,94.6"/>
+<polygon class="forjado" points="469.9,107.1 469.9,50.9 482.4,63.4 482.4,94.6"/>
+<polygon class="forjado3" points="482.4,63.4 513.6,63.4 513.6,94.6 482.4,94.6"/>
+<path class="cota" d="M469.9,50.9 L482.4,63.4 M526.1,50.9 L513.6,63.4 M526.1,107.1 L513.6,94.6 M469.9,107.1 L482.4,94.6"/>
+<rect class="cota" x="469.9" y="50.9" width="56.2" height="56.2"/>
+<polygon class="forjado" points="469.9,128.9 526.1,128.9 513.6,141.4 482.4,141.4"/>
+<polygon class="forjado" points="526.1,128.9 526.1,185.1 513.6,172.6 513.6,141.4"/>
+<polygon class="forjado" points="526.1,185.1 469.9,185.1 482.4,172.6 513.6,172.6"/>
+<polygon class="forjado" points="469.9,185.1 469.9,128.9 482.4,141.4 482.4,172.6"/>
+<polygon class="forjado3" points="482.4,141.4 513.6,141.4 513.6,172.6 482.4,172.6"/>
+<path class="cota" d="M469.9,128.9 L482.4,141.4 M526.1,128.9 L513.6,141.4 M526.1,185.1 L513.6,172.6 M469.9,185.1 L482.4,172.6"/>
+<rect class="cota" x="469.9" y="128.9" width="56.2" height="56.2"/>
+<polygon class="forjado" points="469.9,206.9 526.1,206.9 513.6,219.4 482.4,219.4"/>
+<polygon class="forjado" points="526.1,206.9 526.1,263.1 513.6,250.6 513.6,219.4"/>
+<polygon class="forjado" points="526.1,263.1 469.9,263.1 482.4,250.6 513.6,250.6"/>
+<polygon class="forjado" points="469.9,263.1 469.9,206.9 482.4,219.4 482.4,250.6"/>
+<polygon class="forjado3" points="482.4,219.4 513.6,219.4 513.6,250.6 482.4,250.6"/>
+<path class="cota" d="M469.9,206.9 L482.4,219.4 M526.1,206.9 L513.6,219.4 M526.1,263.1 L513.6,250.6 M469.9,263.1 L482.4,250.6"/>
+<rect class="cota" x="469.9" y="206.9" width="56.2" height="56.2"/>
+<rect class="borde" x="225.0" y="40.0" width="312.0" height="234.0"/>
+<path class="cota" d="M303.0,28.0 L381.0,28.0"/>
+<polygon class="punta-cota" points="303.0,28.0 310.0,24.6 310.0,31.4"/>
+<polygon class="punta-cota" points="381.0,28.0 374.0,31.4 374.0,24.6"/>
+<text x="342.0" y="22.0" font-size="12.5" text-anchor="middle"><tspan font-style="italic">M</tspan></text>
+<path class="cota" d="M313.9,288.0 L370.1,288.0"/>
+<polygon class="punta-cota" points="313.9,288.0 320.9,284.6 320.9,291.4"/>
+<polygon class="punta-cota" points="370.1,288.0 363.1,291.4 363.1,284.6"/>
+<text x="342.0" y="303.0" font-size="12.5" text-anchor="middle"><tspan font-style="italic">a</tspan><tspan font-size="9.0" dy="3.2">b</tspan></text>
+<path class="cota" d="M404.4,79.0 L435.6,79.0"/>
+<polygon class="punta-cota" points="404.4,79.0 411.4,75.6 411.4,82.4"/>
+<polygon class="punta-cota" points="435.6,79.0 428.6,82.4 428.6,75.6"/>
+<text x="420.0" y="73.0" font-size="12.5" text-anchor="middle"><tspan font-style="italic">a</tspan><tspan font-size="9.0" dy="3.2">t</tspan></text>
+<path class="rojo-disc" d="M211.0,235.0 L551.0,235.0"/>
+<text x="557.0" y="239.0" font-size="13.0" text-anchor="start" class="t-rojo"><tspan>A–A</tspan></text>
+<path class="cota" d="M200.0,70.0 L264.0,79.0"/>
+<circle class="p-gris" cx="264.0" cy="79.0" r="2.5"/>
+<text x="195.0" y="65.9" font-size="12.5" text-anchor="end"><tspan>fondo del casetón</tspan></text>
+<text x="195.0" y="82.6" font-size="12.5" text-anchor="end"><tspan>(a </tspan><tspan font-style="italic">d</tspan><tspan font-size="9.0" dy="3.2">A</tspan><tspan dy="-3.2">)</tspan></text>
+<path class="cota" d="M200.0,160.0 L303.0,157.0"/>
+<circle class="p-gris" cx="303.0" cy="157.0" r="2.5"/>
+<text x="195.0" y="155.9" font-size="12.5" text-anchor="end"><tspan>nervio</tspan></text>
+<text x="195.0" y="172.6" font-size="12.5" text-anchor="end"><tspan>(a </tspan><tspan font-style="italic">d</tspan><tspan font-size="9.0" dy="3.2">2</tspan><tspan dy="-3.2">)</tspan></text>
+<path class="cota" d="M570.0,70.0 L519.8,79.0"/>
+<circle class="p-gris" cx="519.8" cy="79.0" r="2.5"/>
+<text x="575.0" y="65.9" font-size="12.5" text-anchor="start"><tspan>pared inclinada</tspan></text>
+<text x="575.0" y="82.6" font-size="12.5" text-anchor="start"><tspan>(transición)</tspan></text>
+<text x="380.0" y="334.8" font-size="14.0" text-anchor="middle" font-weight="700"><tspan>(a) forjado visto desde abajo, sin falso techo</tspan></text>
+<rect class="plenum" x="120.0" y="386.0" width="570.0" height="230.0"/>
+<polygon class="forjado" points="120.0,386.0 690.0,386.0 690.0,496.0 663.4,496.0 633.0,410.0 557.0,410.0 526.6,496.0 473.4,496.0 443.0,410.0 367.0,410.0 336.6,496.0 283.4,496.0 253.0,410.0 177.0,410.0 146.6,496.0 120.0,496.0"/>
+<polyline class="borde" fill="none" points="690.0,496.0 663.4,496.0 633.0,410.0 557.0,410.0 526.6,496.0 473.4,496.0 443.0,410.0 367.0,410.0 336.6,496.0 283.4,496.0 253.0,410.0 177.0,410.0 146.6,496.0 120.0,496.0"/>
+<path class="cota" d="M310.0,496.0 L310.0,616.0"/>
+<path class="cota" d="M500.0,496.0 L500.0,616.0"/>
+<path class="cota" d="M215.0,410.0 L215.0,616.0"/>
+<rect class="losa" x="120.0" y="616.0" width="570.0" height="7.0"/>
+<rect class="borde" x="120.0" y="616.0" width="570.0" height="7.0"/>
+<rect class="forjado2" x="118.0" y="623.0" width="4.0" height="5.0"/>
+<rect class="forjado2" x="260.5" y="623.0" width="4.0" height="5.0"/>
+<rect class="forjado2" x="403.0" y="623.0" width="4.0" height="5.0"/>
+<rect class="forjado2" x="545.5" y="623.0" width="4.0" height="5.0"/>
+<rect class="forjado2" x="688.0" y="623.0" width="4.0" height="5.0"/>
+<rect class="aula" x="120.0" y="628.0" width="570.0" height="70.0"/>
+<path class="azul" d="M240.0,690.0 L290.0,640.9"/>
+<polygon class="p-azul" points="295.0,636.0 291.8,645.6 285.4,639.0"/>
+<path class="azul" d="M325.0,636.0 L375.0,685.1"/>
+<polygon class="p-azul" points="380.0,690.0 370.4,687.0 376.8,680.4"/>
+<text x="500.0" y="670.8" font-size="14.0" text-anchor="middle"><tspan>aula</tspan></text>
+<text x="682.0" y="648.1" font-size="12.0" text-anchor="end" class="suave"><tspan>placas de 600 × 600 sobre perfilería vista</tspan></text>
+<text x="310.0" y="468.2" font-size="12.5" text-anchor="middle"><tspan>nervio</tspan></text>
+<text x="405.0" y="439.9" font-size="12.5" text-anchor="middle"><tspan>casetón</tspan></text>
+<text x="405.0" y="456.6" font-size="12.5" text-anchor="middle"><tspan>(bóveda)</tspan></text>
+<text x="405.0" y="562.4" font-size="13.0" text-anchor="middle" class="halo"><tspan>plenum (aire, pérdidas δ)</tspan></text>
+<text x="506.0" y="530.2" font-size="12.5" text-anchor="start" class="halo"><tspan>cuelgues</tspan></text>
+<text x="682.0" y="401.0" font-size="12.5" text-anchor="end" class="t-rojo"><tspan>corte A–A</tspan></text>
+<path class="cota" d="M310.0,374.0 L500.0,374.0"/>
+<polygon class="punta-cota" points="310.0,374.0 317.0,370.6 317.0,377.4"/>
+<polygon class="punta-cota" points="500.0,374.0 493.0,377.4 493.0,370.6"/>
+<text x="405.0" y="368.0" font-size="12.5" text-anchor="middle"><tspan font-style="italic">M</tspan></text>
+<path class="guia" d="M45.0,410.0 L177.0,410.0"/>
+<path class="guia" d="M80.0,496.0 L120.0,496.0"/>
+<path class="cota" d="M90.0,616.0 L90.0,496.0"/>
+<polygon class="punta-cota" points="90.0,616.0 86.6,609.0 93.4,609.0"/>
+<polygon class="punta-cota" points="90.0,496.0 93.4,503.0 86.6,503.0"/>
+<text x="84.0" y="560.0" font-size="12.5" text-anchor="end"><tspan font-style="italic">d</tspan><tspan font-size="9.0" dy="3.2">2</tspan></text>
+<path class="cota" d="M55.0,616.0 L55.0,410.0"/>
+<polygon class="punta-cota" points="55.0,616.0 51.6,609.0 58.4,609.0"/>
+<polygon class="punta-cota" points="55.0,410.0 58.4,417.0 51.6,417.0"/>
+<text x="49.0" y="517.0" font-size="12.5" text-anchor="end"><tspan font-style="italic">d</tspan><tspan font-size="9.0" dy="3.2">A</tspan></text>
+<text x="380.0" y="730.8" font-size="14.0" text-anchor="middle" font-weight="700"><tspan>(b) conjunto cortado por el centro de una fila de casetones</tspan></text>
+</svg>
+</p><p><em>Figura 6.2. Techo real del aula (esquema; proporciones exageradas para que se vean los nervios). (a) Forjado reticular visto desde abajo: retícula de nervios y casetones troncopiramidales de boca <span>$a_b$</span> y fondo <span>$a_t$</span>, con periodo <span>$M$</span> en las dos direcciones. (b) Conjunto cortado por el plano A–A: forjado, plenum, cuelgues y falso techo de placas porosas. Las profundidades se miden desde las placas: <span>$d_2$</span> hasta la cara inferior de los nervios y <span>$d_A$</span> hasta el fondo de los casetones.</em></p><p><strong>Distribución de profundidades por área.</strong>  Lo que ve la onda que entra por las placas no es la forma exacta del casetón sino, en primera aproximación, <em>qué fracción del techo tiene encima cada profundidad de aire</em>. Se define la curva hipsométrica del plenum</p><p class="math-container">\[A(d)=\frac{\text{área en planta con profundidad}\le d}{M^2},\qquad 0\le A\le 1 .\]</p><p>En un casetón troncopiramidal de paredes rectas, la sección horizontal a una profundidad <span>$d\in[d_2,d_A]$</span> es un cuadrado de lado</p><p class="math-container">\[a(d)=a_b-(a_b-a_t)\,\frac{d-d_2}{d_A-d_2},\qquad\text{así que}\qquad A(d)=1-\frac{a(d)^2}{M^2}.\]</p><p>En <span>$d=d_2$</span> salta de 0 a <span>$f_v=1-(a_b/M)^2$</span> (toda la superficie bajo los nervios) y en <span>$d=d_A$</span> llega a <span>$f_v+f_2=1-(a_t/M)^2$</span>; el resto, <span>$1-f_v-f_2$</span>, está exactamente a <span>$d_A$</span>. Invirtiendo con la coordenada normalizada de la transición <span>$s=(A-f_v)/f_2\in[0,1]$</span>:</p><p class="math-container">\[\boxed{g_{\mathrm{casetón}}(s)=\frac{d-d_2}{d_A-d_2}=\frac{a_b-\sqrt{a_b^2-(a_b^2-a_t^2)\,s}}{a_b-a_t}}
+	\tag{6.11}\]</p><p>Es la función <span>$g(s)$</span> de (6.8) que corresponde a un casetón real. Sus pendientes en los extremos son <span>$g&#39;(0)=\frac{a_b+a_t}{2a_b}&lt;1$</span> y <span>$g&#39;(1)=\frac{a_b+a_t}{2a_t}&gt;1$</span>: ligeramente convexa. Con la geometría de referencia (<span>$f_v=0{,}15$</span>, <span>$f_2=0{,}50$</span>, es decir <span>$a_b/M=0{,}922$</span> y <span>$a_t/M=0{,}592$</span>) las pendientes son 0,82 y 1,28; la rampa <span>$p=1$</span> se separa de (6.11) como mucho <span>$0{,}055$</span> (en profundidad normalizada) y la forma <code>:power</code> con <span>$p\approx1{,}15$</span> como mucho <span>$0{,}014$</span>. La forma <code>:fit</code> con <span>$p=2$</span> es cóncava y se separa en sentido contrario. La figura 6.3 lo muestra.</p><p><img src="../assets/graficas/hipsometrica.png" alt="Figura"/></p><p><em>Figura 6.3. (a) Fracciones de área de un módulo del forjado: nervios (<span>$f_v$</span>), paredes inclinadas (<span>$f_2$</span>) y fondo del casetón. (b) Profundidad del plenum frente a la fracción de área acumulada para la geometría de referencia (<span>$d_2=0{,}50$</span> m, <span>$d_A=0{,}86$</span> m, <span>$f_v=0{,}15$</span>, <span>$f_2=0{,}50$</span>): casetón real, rampa del modelo (<span>$p=1$</span>) y curva parabólica (<span>$p=2$</span>).</em></p><p><strong>Del corte geométrico al corte del modelo.</strong>  La figura 6.4 compara tres secciones con la misma anchura de celda. El corte geométrico A–A (a) no sirve directamente: por el centro del casetón el nervio ocupa solo <span>$1-a_b/M\approx{}$</span>8 % de la anchura y el fondo <span>$a_t/M\approx{}$</span>59 %, mientras que en área son el 15 % y el 35 %. Los modelos 2D usan un <strong>corte equivalente</strong> (b) que reproduce la curva hipsométrica: la anchura de cada tramo es proporcional a su fracción de <em>área</em>, los nervios se reparten en los dos bordes de la celda (como en <code>CavAc</code> y en el FEM con <code>--mirror</code>) y la clave queda en el centro. El modelo de columnas (c) usa la misma distribución de profundidades pero separa el plenum en columnas estancas, sin comunicación lateral.</p><p><svg xmlns="http://www.w3.org/2000/svg" class="dg" viewBox="0 0 700.0 704.0" style="max-width:700.0px" role="img">
+<style>.dg{font-family:Lato,"Helvetica Neue",Arial,sans-serif}
+.dg text{fill:var(--d-texto,#2e3440)}
+.dg .mono{font-family:JuliaMono,Consolas,"DejaVu Sans Mono",monospace;font-size:0.93em}
+.dg text.suave,.dg .suave{fill:var(--d-suave,#5a6270)}
+.dg .halo{paint-order:stroke;stroke:var(--d-fondo,#fff);stroke-width:4px;stroke-linejoin:round}
+.dg .proc{fill:var(--d-proc-f,#edf3fb);stroke:var(--d-proc-b,#4f80bd);stroke-width:1.3}
+.dg .datos{fill:var(--d-datos-f,#e9f5ec);stroke:var(--d-datos-b,#3c8d5a);stroke-width:1.3}
+.dg .dec{fill:var(--d-dec-f,#fdf1e3);stroke:var(--d-dec-b,#c0782a);stroke-width:1.3}
+.dg .arch{fill:var(--d-arch-f,#f3f4f6);stroke:var(--d-arch-b,#9aa1ab);stroke-width:1.3}
+.dg .arch-pliegue{fill:none;stroke:var(--d-arch-b,#9aa1ab);stroke-width:1.3}
+.dg .ext{fill:var(--d-ext-f,#f5eef8);stroke:var(--d-ext-b,#8e5ba8);stroke-width:1.3;stroke-dasharray:5 3}
+.dg .fin{fill:var(--d-fondo,#fff);stroke:var(--d-suave,#5a6270);stroke-width:1.3}
+.dg .linea{fill:none;stroke:var(--d-linea,#6b7380);stroke-width:1.5}
+.dg .disc{stroke-dasharray:6 4}
+.dg .punta{fill:var(--d-linea,#6b7380)}
+.dg .cota{fill:none;stroke:var(--d-suave,#5a6270);stroke-width:1}
+.dg .punta-cota{fill:var(--d-suave,#5a6270)}
+.dg .guia{fill:none;stroke:var(--d-suave,#5a6270);stroke-width:1;stroke-dasharray:2 3}
+.dg .borde{fill:none;stroke:var(--d-texto,#2e3440);stroke-width:1.2}
+.dg .aula{fill:var(--d-aula,#f1f5fb)}
+.dg .plenum{fill:var(--d-plenum,#e4eefa)}
+.dg .forjado{fill:var(--d-forjado,#c3c8cf)}
+.dg .forjado2{fill:var(--d-forjado2,#a7adb6)}
+.dg .forjado3{fill:var(--d-forjado3,#d9dde2)}
+.dg .losa{fill:var(--d-losa,#f4e6d2)}
+.dg .rayado{stroke:var(--d-losa-b,#c99a62);stroke-width:1.3}
+.dg .piel{fill:var(--d-piel,#aeb4bc)}
+.dg .rendija{fill:var(--d-rendija,#d4e6f7)}
+.dg .azul{fill:none;stroke:var(--d-azul,#1f5fa8);stroke-width:2}
+.dg .verde{fill:none;stroke:var(--d-verde,#2e8b57);stroke-width:2}
+.dg .rojo{fill:none;stroke:var(--d-rojo,#c0392b);stroke-width:2}
+.dg .gris{fill:none;stroke:var(--d-linea,#6b7380);stroke-width:2}
+.dg .p-azul{fill:var(--d-azul,#1f5fa8)}
+.dg .p-verde{fill:var(--d-verde,#2e8b57)}
+.dg .p-rojo{fill:var(--d-rojo,#c0392b)}
+.dg .p-gris{fill:var(--d-linea,#6b7380)}
+.dg text.t-azul{fill:var(--d-azul,#1f5fa8)}
+.dg text.t-verde{fill:var(--d-verde,#2e8b57)}
+.dg text.t-rojo{fill:var(--d-rojo,#c0392b)}
+.dg .rojo-disc{fill:none;stroke:var(--d-rojo,#c0392b);stroke-width:1.6;stroke-dasharray:7 4}
+.dg .tabique{fill:none;stroke:var(--d-linea,#6b7380);stroke-width:2}
+.dg .evan{fill:var(--d-evan,#fbe3c4)}
+.dg .punto{fill:var(--d-texto,#2e3440)}
+.dg .hueco{fill:var(--d-fondo,#fff);stroke:var(--d-texto,#2e3440);stroke-width:1.3}
+</style>
+<text x="125.0" y="14.0" font-size="14.0" text-anchor="start" font-weight="700"><tspan>(a) corte geométrico A–A por el centro del casetón</tspan></text>
+<rect class="plenum" x="125.0" y="48.0" width="540.0" height="138.6"/>
+<polygon class="forjado" points="125.0,30.0 125.0,108.3 146.1,108.3 235.2,48.0 554.8,48.0 643.9,108.3 665.0,108.3 665.0,30.0"/>
+<polyline class="borde" fill="none" points="125.0,108.3 146.1,108.3 235.2,48.0 554.8,48.0 643.9,108.3 665.0,108.3"/>
+<rect class="losa" x="125.0" y="186.6" width="540.0" height="5.4"/>
+<text x="395.0" y="43.2" font-size="12.5" text-anchor="middle"><tspan>forjado</tspan></text>
+<text x="395.0" y="151.4" font-size="13.0" text-anchor="middle"><tspan>plenum</tspan></text>
+<path class="cota" d="M109.2,186.6 L109.2,108.3"/>
+<polygon class="punta-cota" points="109.2,186.6 105.8,179.6 112.6,179.6"/>
+<polygon class="punta-cota" points="109.2,108.3 112.6,115.3 105.8,115.3"/>
+<text x="103.2" y="151.4" font-size="12.5" text-anchor="end"><tspan font-style="italic">d</tspan><tspan font-size="9.0" dy="3.2">2</tspan></text>
+<path class="cota" d="M75.5,186.6 L75.5,48.0"/>
+<polygon class="punta-cota" points="75.5,186.6 72.1,179.6 78.9,179.6"/>
+<polygon class="punta-cota" points="75.5,48.0 78.9,55.0 72.1,55.0"/>
+<text x="69.5" y="121.3" font-size="12.5" text-anchor="end"><tspan font-style="italic">d</tspan><tspan font-size="9.0" dy="3.2">A</tspan></text>
+<path class="cota" d="M125.0,206.0 L146.1,206.0"/>
+<polygon class="punta-cota" points="125.0,206.0 132.0,202.6 132.0,209.4"/>
+<polygon class="punta-cota" points="146.1,206.0 139.1,209.4 139.1,202.6"/>
+<text x="135.5" y="200.0" font-size="12.5" text-anchor="middle"></text>
+<path class="cota" d="M146.1,206.0 L235.2,206.0"/>
+<polygon class="punta-cota" points="146.1,206.0 153.1,202.6 153.1,209.4"/>
+<polygon class="punta-cota" points="235.2,206.0 228.2,209.4 228.2,202.6"/>
+<text x="190.7" y="200.0" font-size="12.5" text-anchor="middle"></text>
+<path class="cota" d="M235.2,206.0 L554.8,206.0"/>
+<polygon class="punta-cota" points="235.2,206.0 242.2,202.6 242.2,209.4"/>
+<polygon class="punta-cota" points="554.8,206.0 547.8,209.4 547.8,202.6"/>
+<text x="395.0" y="200.0" font-size="12.5" text-anchor="middle"></text>
+<text x="135.5" y="240.0" font-size="12.0" text-anchor="middle"><tspan>(</tspan><tspan font-style="italic">M</tspan><tspan> − </tspan><tspan font-style="italic">a</tspan><tspan font-size="8.6" dy="3.1">b</tspan><tspan dy="-3.1">)/2</tspan></text>
+<text x="190.7" y="222.0" font-size="12.0" text-anchor="middle"><tspan>(</tspan><tspan font-style="italic">a</tspan><tspan font-size="8.6" dy="3.1">b</tspan><tspan dy="-3.1"> − </tspan><tspan font-style="italic">a</tspan><tspan font-size="8.6" dy="3.1">t</tspan><tspan dy="-3.1">)/2</tspan></text>
+<text x="395.0" y="222.0" font-size="12.0" text-anchor="middle"><tspan font-style="italic">a</tspan><tspan font-size="8.6" dy="3.1">t</tspan></text>
+<text x="125.0" y="272.0" font-size="14.0" text-anchor="start" font-weight="700"><tspan>(b) corte equivalente por áreas: </tspan><tspan class="mono">CavAc</tspan><tspan> y FEM, celda </tspan><tspan font-style="italic">L</tspan><tspan> = 2</tspan><tspan font-style="italic">L</tspan><tspan font-size="10.1" dy="3.6">p</tspan></text>
+<rect class="plenum" x="125.0" y="306.0" width="540.0" height="138.6"/>
+<polygon class="forjado" points="125.0,288.0 125.0,366.3 165.5,366.3 300.5,306.0 489.5,306.0 624.5,366.3 665.0,366.3 665.0,288.0"/>
+<polyline class="borde" fill="none" points="125.0,366.3 165.5,366.3 300.5,306.0 489.5,306.0 624.5,366.3 665.0,366.3"/>
+<rect class="losa" x="125.0" y="444.6" width="540.0" height="5.4"/>
+<path class="rojo-disc" d="M395.0,450.0 L395.0,288.0"/>
+<text x="402.0" y="346.1" font-size="12.0" text-anchor="start" class="t-rojo halo"><tspan>eje de simetría (</tspan><tspan font-style="italic">x</tspan><tspan> = </tspan><tspan font-style="italic">L</tspan><tspan font-size="8.6" dy="3.1">p</tspan><tspan dy="-3.1">)</tspan></text>
+<text x="260.0" y="400.9" font-size="12.5" text-anchor="middle"><tspan>semicelda del FEM</tspan></text>
+<text x="260.0" y="417.6" font-size="12.5" text-anchor="middle"><tspan>(</tspan><tspan font-style="italic">x</tspan><tspan> ∈ [0, </tspan><tspan font-style="italic">L</tspan><tspan font-size="9.0" dy="3.2">p</tspan><tspan dy="-3.2">])</tspan></text>
+<text x="530.0" y="400.9" font-size="12.5" text-anchor="middle"><tspan>imagen especular</tspan></text>
+<text x="530.0" y="417.6" font-size="12.5" text-anchor="middle"><tspan>(</tspan><tspan class="mono">--mirror</tspan><tspan>)</tspan></text>
+<path class="cota" d="M125.0,464.0 L165.5,464.0"/>
+<polygon class="punta-cota" points="125.0,464.0 132.0,460.6 132.0,467.4"/>
+<polygon class="punta-cota" points="165.5,464.0 158.5,467.4 158.5,460.6"/>
+<text x="145.2" y="479.0" font-size="12.0" text-anchor="middle"><tspan font-style="italic">f</tspan><tspan font-size="8.6" dy="3.1">v</tspan><tspan font-style="italic" dy="-3.1">L</tspan><tspan>/2</tspan></text>
+<path class="cota" d="M165.5,464.0 L300.5,464.0"/>
+<polygon class="punta-cota" points="165.5,464.0 172.5,460.6 172.5,467.4"/>
+<polygon class="punta-cota" points="300.5,464.0 293.5,467.4 293.5,460.6"/>
+<text x="233.0" y="479.0" font-size="12.0" text-anchor="middle"><tspan font-style="italic">f</tspan><tspan font-size="8.6" dy="3.1">2</tspan><tspan font-style="italic" dy="-3.1">L</tspan><tspan>/2</tspan></text>
+<path class="cota" d="M300.5,464.0 L489.5,464.0"/>
+<polygon class="punta-cota" points="300.5,464.0 307.5,460.6 307.5,467.4"/>
+<polygon class="punta-cota" points="489.5,464.0 482.5,467.4 482.5,460.6"/>
+<text x="395.0" y="479.0" font-size="12.0" text-anchor="middle"><tspan>(1 − </tspan><tspan font-style="italic">f</tspan><tspan font-size="8.6" dy="3.1">v</tspan><tspan dy="-3.1"> − </tspan><tspan font-style="italic">f</tspan><tspan font-size="8.6" dy="3.1">2</tspan><tspan dy="-3.1">)</tspan><tspan font-style="italic">L</tspan></text>
+<path class="cota" d="M489.5,464.0 L624.5,464.0"/>
+<polygon class="punta-cota" points="489.5,464.0 496.5,460.6 496.5,467.4"/>
+<polygon class="punta-cota" points="624.5,464.0 617.5,467.4 617.5,460.6"/>
+<text x="557.0" y="479.0" font-size="12.0" text-anchor="middle"><tspan font-style="italic">f</tspan><tspan font-size="8.6" dy="3.1">2</tspan><tspan font-style="italic" dy="-3.1">L</tspan><tspan>/2</tspan></text>
+<path class="cota" d="M624.5,464.0 L665.0,464.0"/>
+<polygon class="punta-cota" points="624.5,464.0 631.5,460.6 631.5,467.4"/>
+<polygon class="punta-cota" points="665.0,464.0 658.0,467.4 658.0,460.6"/>
+<text x="644.8" y="479.0" font-size="12.0" text-anchor="middle"><tspan font-style="italic">f</tspan><tspan font-size="8.6" dy="3.1">v</tspan><tspan font-style="italic" dy="-3.1">L</tspan><tspan>/2</tspan></text>
+<text x="125.0" y="514.0" font-size="14.0" text-anchor="start" font-weight="700"><tspan>(c) modelo de columnas (</tspan><tspan class="mono">depth_profile</tspan><tspan>): α = ∑ </tspan><tspan font-style="italic">w</tspan><tspan font-size="10.1" dy="3.6">j</tspan><tspan dy="-3.6"> α(</tspan><tspan font-style="italic">d</tspan><tspan font-size="10.1" dy="3.6">j</tspan><tspan dy="-3.6">)</tspan></text>
+<rect class="plenum" x="125.0" y="548.0" width="540.0" height="138.6"/>
+<rect class="forjado" x="125.0" y="530.0" width="540.0" height="156.6"/>
+<rect class="plenum" x="125.0" y="608.3" width="81.0" height="78.3"/>
+<rect class="plenum" x="206.0" y="604.1" width="46.8" height="82.5"/>
+<rect class="plenum" x="252.8" y="588.4" width="88.2" height="98.2"/>
+<rect class="plenum" x="341.0" y="567.9" width="88.2" height="118.7"/>
+<rect class="plenum" x="429.2" y="552.2" width="46.8" height="134.4"/>
+<rect class="plenum" x="476.0" y="548.0" width="189.0" height="138.6"/>
+<path class="tabique" d="M206.0,686.6 L206.0,530.0"/>
+<path class="tabique" d="M252.8,686.6 L252.8,530.0"/>
+<path class="tabique" d="M341.0,686.6 L341.0,530.0"/>
+<path class="tabique" d="M429.2,686.6 L429.2,530.0"/>
+<path class="tabique" d="M476.0,686.6 L476.0,530.0"/>
+<rect class="borde" x="125.0" y="530.0" width="540.0" height="156.6"/>
+<rect class="losa" x="125.0" y="686.6" width="540.0" height="5.4"/>
+<text x="165.5" y="647.5" font-size="12.0" text-anchor="middle"><tspan font-style="italic">w</tspan><tspan> = </tspan><tspan font-style="italic">f</tspan><tspan font-size="8.6" dy="3.1">v</tspan></text>
+<text x="165.5" y="663.6" font-size="12.0" text-anchor="middle"><tspan>a </tspan><tspan font-style="italic">d</tspan><tspan font-size="8.6" dy="3.1">2</tspan></text>
+<text x="341.0" y="647.5" font-size="12.0" text-anchor="middle" class="halo"><tspan>4 columnas de Gauss:</tspan></text>
+<text x="341.0" y="663.6" font-size="12.0" text-anchor="middle" class="halo"><tspan font-style="italic">w</tspan><tspan> = </tspan><tspan font-style="italic">f</tspan><tspan font-size="8.6" dy="3.1">2</tspan><tspan font-style="italic" dy="-3.1">w</tspan><tspan font-size="8.6" dy="3.1">k</tspan><tspan dy="-3.1">, </tspan><tspan font-style="italic">d</tspan><tspan> = </tspan><tspan font-style="italic">d</tspan><tspan font-size="8.6" dy="3.1">2</tspan><tspan dy="-3.1"> + (</tspan><tspan font-style="italic">d</tspan><tspan font-size="8.6" dy="3.1">A</tspan><tspan dy="-3.1"> − </tspan><tspan font-style="italic">d</tspan><tspan font-size="8.6" dy="3.1">2</tspan><tspan dy="-3.1">) </tspan><tspan font-style="italic">g</tspan><tspan>(</tspan><tspan font-style="italic">t</tspan><tspan font-size="8.6" dy="3.1">k</tspan><tspan dy="-3.1">)</tspan></text>
+<text x="570.5" y="647.5" font-size="12.0" text-anchor="middle"><tspan font-style="italic">w</tspan><tspan> = 1 − </tspan><tspan font-style="italic">f</tspan><tspan font-size="8.6" dy="3.1">v</tspan><tspan dy="-3.1"> − </tspan><tspan font-style="italic">f</tspan><tspan font-size="8.6" dy="3.1">2</tspan></text>
+<text x="570.5" y="663.6" font-size="12.0" text-anchor="middle"><tspan>a </tspan><tspan font-style="italic">d</tspan><tspan font-size="8.6" dy="3.1">A</tspan></text>
+</svg>
+</p><p><em>Figura 6.4. Tres secciones de la misma celda con la orientación real (forjado arriba, placas abajo; <code>CavAc</code> y el FEM la dibujan invertida, con <span>$y$</span> hacia el fondo). (a) Sección geométrica. (b) Sección equivalente por áreas de los modelos 2D, para <span>$f_v=0{,}15$</span>, <span>$f_2=0{,}50$</span> y <span>$p=1$</span>. (c) Columnas independientes: la misma distribución de profundidades, separadas por paredes rígidas ficticias, sin acoplamiento lateral.</em></p><div class="admonition is-warning" id="Limitación-del-paso-3D-\\rightarrow-2D-110335ec53b728e1"><header class="admonition-header">Limitación del paso 3D ``\rightarrow`` 2D<a class="admonition-anchor" href="#Limitación-del-paso-3D-\\rightarrow-2D-110335ec53b728e1" title="Permalink"></a></header><div class="admonition-body"><p>El corte equivalente conserva la distribución de profundidades por área, pero no la conectividad: en el forjado real cada casetón está cerrado por nervios en sus cuatro lados, mientras que en la celda 2D los nervios son franjas infinitas en la dirección perpendicular al dibujo. El acoplamiento lateral que calcula <code>CavAc</code> es el de una sola dirección. Las hipótesis de nervio compartido y de borde (<code>Ext</code>) y la elección de <span>$L_p$</span> son las palancas disponibles para compensarlo.</p></div></div><h3 id="6.2.3-Columnas-independientes-(depth_profile)"><a class="docs-heading-anchor" href="#6.2.3-Columnas-independientes-(depth_profile)">6.2.3 Columnas independientes (<code>depth_profile</code>)</a><a id="6.2.3-Columnas-independientes-(depth_profile)-1"></a><a class="docs-heading-anchor-permalink" href="#6.2.3-Columnas-independientes-(depth_profile)" title="Permalink"></a></h3><p>En el modelo de columnas cada fracción del techo ve un plenum uniforme de su profundidad y las absorciones se suman por áreas:</p><p class="math-container">\[\boxed{\alpha=\sum_j w_j\,\alpha\bigl(d_j\bigr)}
+	\tag{6.12}\]</p><p><code>depth_profile(dA, f2, d2, fv; p)</code> devuelve los pares <span>$(d_j,w_j)$</span>:</p><ul><li><span>$(d_A,\ 1-f_v-f_2)$</span> bajo la clave; <span>$(d_2,\ f_v)$</span> bajo el nervio (<span>$d_2\leftarrow\min(d_2,d_A)$</span>);</li><li>la transición se integra con Gauss–Legendre de 4 puntos en <span>$t\in[0,1]$</span>: <span>$d=d_2+(d_A-d_2)\bigl(1-(1-t_k)^p\bigr)$</span>, peso <span>$f_2w_k$</span>, con <span>$t_k=\tfrac12\mp\tfrac12\{0{,}8611363116;\ 0{,}3399810436\}$</span> y <span>$w_k=\tfrac12\{0{,}3478548451;\ 0{,}6521451549\}$</span>;</li><li>los pesos se normalizan a suma 1; si <span>$f_2\le10^{-4}$</span> y <span>$f_v\le10^{-4}$</span> se devuelve solo <span>$(d_A,1)$</span>.</li></ul><p>El optimizador tiene su propia copia con tres formas (<code>PROFILE</code>): <code>:curve</code> (la anterior), <code>:ramp</code> (Simpson de 3 puntos en una rampa lineal, pesos <span>$1/6,4/6,1/6$</span>) y <code>:discrete</code> (dos escalones <span>$(d_A,1-f_2)$</span>, <span>$(d_2,f_2)$</span>).</p><h2 id="cap-sec-cuadraturas"><a class="docs-heading-anchor" href="#cap-sec-cuadraturas">6.3 Cuadraturas angulares</a><a id="cap-sec-cuadraturas-1"></a><a class="docs-heading-anchor-permalink" href="#cap-sec-cuadraturas" title="Permalink"></a></h2><h3 id="6.3.1-Gauss–Legendre-compuesto"><a class="docs-heading-anchor" href="#6.3.1-Gauss–Legendre-compuesto">6.3.1 Gauss–Legendre compuesto</a><a id="6.3.1-Gauss–Legendre-compuesto-1"></a><a class="docs-heading-anchor-permalink" href="#6.3.1-Gauss–Legendre-compuesto" title="Permalink"></a></h3><p><code>CavAc.gauss_legendre01(n)</code> obtiene los nodos y pesos de Gauss–Legendre en <span>$[0,1]$</span> por el método de Golub–Welsch: autovalores de la matriz de Jacobi simétrica tridiagonal con diagonal nula y subdiagonal <span>$\beta_k=k/\sqrt{4k^2-1}$</span>; los nodos son <span>$(\lambda_i+1)/2$</span> y los pesos el cuadrado de la primera componente de cada autovector. Se guardan en una caché protegida por un cerrojo. <code>composite_gl(a, b; npan, order)</code> reparte <span>$[a,b]$</span> en <code>npan</code> paneles de <code>order</code> nodos (los pesos suman <span>$b-a$</span>).</p><h3 id="6.3.2-Paris-como-media-uniforme-en-u\\sin2\\theta"><a class="docs-heading-anchor" href="#6.3.2-Paris-como-media-uniforme-en-u\\sin2\\theta">6.3.2 Paris como media uniforme en <span>$u=\sin^2\theta$</span></a><a id="6.3.2-Paris-como-media-uniforme-en-u\\sin2\\theta-1"></a><a class="docs-heading-anchor-permalink" href="#6.3.2-Paris-como-media-uniforme-en-u\\sin2\\theta" title="Permalink"></a></h3><p>Como <span>$\sin\theta\cos\theta\,\dd\theta=\tfrac12\dd(\sin^2\theta)$</span>, el promedio de Paris (2.2) es una <strong>media uniforme</strong> en <span>$u=\sin^2\theta\in[0,\sin^2\theta_{\max}]$</span>:</p><p class="math-container">\[\bar\alpha_{\mathrm P}=\frac{1}{u_{\max}}\int_0^{u_{\max}}\alpha\bigl(\arcsin\sqrt u\bigr)\dd u\approx\sum_i \frac{w_i}{u_{\max}}\,\alpha(\theta_i),\qquad \theta_i=\arcsin\sqrt{u_i}.\]</p><p><code>paris_rule(thmax; npan, order)</code> aplica Gauss–Legendre compuesto en <span>$u$</span> y devuelve los <span>$\theta_i$</span> en grados y pesos que suman 1. Esto evita el peso <span>$\sin2\theta$</span>, que se anula en los extremos y desperdicia nodos con la regla del trapecio.</p><h3 id="6.3.3-Promedio-ponderado"><a class="docs-heading-anchor" href="#6.3.3-Promedio-ponderado">6.3.3 Promedio ponderado</a><a id="6.3.3-Promedio-ponderado-1"></a><a class="docs-heading-anchor-permalink" href="#6.3.3-Promedio-ponderado" title="Permalink"></a></h3><p><code>weighted_rule</code> aplica Gauss–Legendre compuesto en <span>$\theta\in[\theta_{\min},\theta_{\max}]$</span>; los pesos se multiplican por <span>$w(\theta)$</span> de (2.3) y se normaliza por su suma.</p><h3 id="6.3.4-Número-de-paneles-automático-(auto_panels)"><a class="docs-heading-anchor" href="#6.3.4-Número-de-paneles-automático-(auto_panels)">6.3.4 Número de paneles automático (<code>auto_panels</code>)</a><a id="6.3.4-Número-de-paneles-automático-(auto_panels)-1"></a><a class="docs-heading-anchor-permalink" href="#6.3.4-Número-de-paneles-automático-(auto_panels)" title="Permalink"></a></h3><p>Con reacción extendida <span>$\alpha(\theta)$</span> oscila con la fase <span>$k d\cos\theta$</span> del plenum. La variación de fase entre los extremos del intervalo a la frecuencia máxima es <span>$\Delta\varphi=2\pi f_{\max}d\,|\cos\theta_{lo}-\cos\theta_{hi}|/c_0$</span>, y se exige como mucho <span>$\pi$</span> radianes por panel (unos 8 nodos por oscilación):</p><p class="math-container">\[n_{\mathrm{pan}}=\max\Bigl(n_{\min},\ \Bigl\lceil\frac{\Delta\varphi}{\pi}\Bigr\rceil\Bigr).\]</p><p>Con reacción local o sin plenum basta <span>$n_{\min}$</span> (<code>alpha_weighted</code>: <span>$\lceil(\theta_{\max}-\theta_{\min})/20^\circ\rceil$</span>; <code>alpha_diffuse</code>: 3). Con 4 nodos por panel, la reacción local necesita 8–16 ángulos frente a unos 300 de la regla del trapecio antigua.</p><h3 id="6.3.5-Regla-del-trapecio-(compatibilidad)"><a class="docs-heading-anchor" href="#6.3.5-Regla-del-trapecio-(compatibilidad)">6.3.5 Regla del trapecio (compatibilidad)</a><a id="6.3.5-Regla-del-trapecio-(compatibilidad)-1"></a><a class="docs-heading-anchor-permalink" href="#6.3.5-Regla-del-trapecio-(compatibilidad)" title="Permalink"></a></h3><p>Si se pasa <code>dtheta_deg</code> (o <code>rule = :trapecio</code> en <code>CavAc</code>) se usa la regla del trapecio con paso fijo sobre <span>$w(\theta)$</span> (o <span>$\sin\theta\cos\theta$</span> para Paris), descartando nodos de peso <span>$&lt;10^{-4}w_{\max}$</span>. El optimizador la usa en el modelo de columnas y en la ficha (paso <span>$2^\circ$</span>); en la cavidad acoplada usa Gauss (<code>FIT_RULE=gauss</code>).</p><h2 id="6.4-Cálculo-completo-desde-la-interfaz-(compute_alpha)"><a class="docs-heading-anchor" href="#6.4-Cálculo-completo-desde-la-interfaz-(compute_alpha)">6.4 Cálculo completo desde la interfaz (<code>compute_alpha</code>)</a><a id="6.4-Cálculo-completo-desde-la-interfaz-(compute_alpha)-1"></a><a class="docs-heading-anchor-permalink" href="#6.4-Cálculo-completo-desde-la-interfaz-(compute_alpha)" title="Permalink"></a></h2><p><svg xmlns="http://www.w3.org/2000/svg" class="dg" viewBox="0 0 700.0 530.4" style="max-width:700.0px" role="img">
+<style>.dg{font-family:Lato,"Helvetica Neue",Arial,sans-serif}
+.dg text{fill:var(--d-texto,#2e3440)}
+.dg .mono{font-family:JuliaMono,Consolas,"DejaVu Sans Mono",monospace;font-size:0.93em}
+.dg text.suave,.dg .suave{fill:var(--d-suave,#5a6270)}
+.dg .halo{paint-order:stroke;stroke:var(--d-fondo,#fff);stroke-width:4px;stroke-linejoin:round}
+.dg .proc{fill:var(--d-proc-f,#edf3fb);stroke:var(--d-proc-b,#4f80bd);stroke-width:1.3}
+.dg .datos{fill:var(--d-datos-f,#e9f5ec);stroke:var(--d-datos-b,#3c8d5a);stroke-width:1.3}
+.dg .dec{fill:var(--d-dec-f,#fdf1e3);stroke:var(--d-dec-b,#c0782a);stroke-width:1.3}
+.dg .arch{fill:var(--d-arch-f,#f3f4f6);stroke:var(--d-arch-b,#9aa1ab);stroke-width:1.3}
+.dg .arch-pliegue{fill:none;stroke:var(--d-arch-b,#9aa1ab);stroke-width:1.3}
+.dg .ext{fill:var(--d-ext-f,#f5eef8);stroke:var(--d-ext-b,#8e5ba8);stroke-width:1.3;stroke-dasharray:5 3}
+.dg .fin{fill:var(--d-fondo,#fff);stroke:var(--d-suave,#5a6270);stroke-width:1.3}
+.dg .linea{fill:none;stroke:var(--d-linea,#6b7380);stroke-width:1.5}
+.dg .disc{stroke-dasharray:6 4}
+.dg .punta{fill:var(--d-linea,#6b7380)}
+.dg .cota{fill:none;stroke:var(--d-suave,#5a6270);stroke-width:1}
+.dg .punta-cota{fill:var(--d-suave,#5a6270)}
+.dg .guia{fill:none;stroke:var(--d-suave,#5a6270);stroke-width:1;stroke-dasharray:2 3}
+.dg .borde{fill:none;stroke:var(--d-texto,#2e3440);stroke-width:1.2}
+.dg .aula{fill:var(--d-aula,#f1f5fb)}
+.dg .plenum{fill:var(--d-plenum,#e4eefa)}
+.dg .forjado{fill:var(--d-forjado,#c3c8cf)}
+.dg .forjado2{fill:var(--d-forjado2,#a7adb6)}
+.dg .forjado3{fill:var(--d-forjado3,#d9dde2)}
+.dg .losa{fill:var(--d-losa,#f4e6d2)}
+.dg .rayado{stroke:var(--d-losa-b,#c99a62);stroke-width:1.3}
+.dg .piel{fill:var(--d-piel,#aeb4bc)}
+.dg .rendija{fill:var(--d-rendija,#d4e6f7)}
+.dg .azul{fill:none;stroke:var(--d-azul,#1f5fa8);stroke-width:2}
+.dg .verde{fill:none;stroke:var(--d-verde,#2e8b57);stroke-width:2}
+.dg .rojo{fill:none;stroke:var(--d-rojo,#c0392b);stroke-width:2}
+.dg .gris{fill:none;stroke:var(--d-linea,#6b7380);stroke-width:2}
+.dg .p-azul{fill:var(--d-azul,#1f5fa8)}
+.dg .p-verde{fill:var(--d-verde,#2e8b57)}
+.dg .p-rojo{fill:var(--d-rojo,#c0392b)}
+.dg .p-gris{fill:var(--d-linea,#6b7380)}
+.dg text.t-azul{fill:var(--d-azul,#1f5fa8)}
+.dg text.t-verde{fill:var(--d-verde,#2e8b57)}
+.dg text.t-rojo{fill:var(--d-rojo,#c0392b)}
+.dg .rojo-disc{fill:none;stroke:var(--d-rojo,#c0392b);stroke-width:1.6;stroke-dasharray:7 4}
+.dg .tabique{fill:none;stroke:var(--d-linea,#6b7380);stroke-width:2}
+.dg .evan{fill:var(--d-evan,#fbe3c4)}
+.dg .punto{fill:var(--d-texto,#2e3440)}
+.dg .hueco{fill:var(--d-fondo,#fff);stroke:var(--d-texto,#2e3440);stroke-width:1.3}
+</style>
+<rect class="datos" x="200.0" y="10.0" width="300.0" height="55.5" rx="20.0"/>
+<text x="350.0" y="33.1" font-size="14.0" text-anchor="middle"><tspan class="mono">p</tspan><tspan> (NamedTuple de la GUI)</tspan></text>
+<text x="350.0" y="51.9" font-size="14.0" text-anchor="middle"><tspan>unidades de usuario</tspan></text>
+<rect class="proc" x="150.0" y="89.5" width="400.0" height="55.5" rx="7.0"/>
+<text x="350.0" y="112.7" font-size="14.0" text-anchor="middle"><tspan>Conversión a SI: mm → m, µm → m, ×10</tspan><tspan font-size="10.1" dy="-5.0">−10</tspan><tspan dy="5.0">,</tspan></text>
+<text x="350.0" y="131.4" font-size="14.0" text-anchor="middle"><tspan>kPa → Pa, g/m² → kg/m²; rejilla </tspan><tspan font-style="italic">f</tspan><tspan> (</tspan><tspan class="mono">make_freq</tspan><tspan>)</tspan></text>
+<rect class="proc" x="150.0" y="169.0" width="400.0" height="36.8" rx="7.0"/>
+<text x="350.0" y="192.2" font-size="14.0" text-anchor="middle"><tspan class="mono">biot_bulk_waves</tspan><tspan> (+ doble porosidad)</tspan></text>
+<polygon class="dec" points="350.0,229.8 450.0,259.2 350.0,288.6 250.0,259.2"/>
+<text x="350.0" y="263.9" font-size="14.0" text-anchor="middle"><tspan>¿</tspan><tspan class="mono">cav_on</tspan><tspan>?</tspan></text>
+<rect class="proc" x="15.0" y="318.6" width="320.0" height="74.3" rx="7.0"/>
+<text x="175.0" y="341.7" font-size="14.0" text-anchor="middle"><tspan>Columnas: </tspan><tspan class="mono">depth_profile</tspan><tspan>,</tspan></text>
+<text x="175.0" y="360.5" font-size="14.0" text-anchor="middle"><tspan>∑ </tspan><tspan font-style="italic">w</tspan><tspan font-size="10.1" dy="3.6">j</tspan><tspan dy="-3.6"> α(</tspan><tspan font-style="italic">d</tspan><tspan font-size="10.1" dy="3.6">j</tspan><tspan dy="-3.6">) con </tspan><tspan class="mono">alpha_at_angle</tspan><tspan>,</tspan></text>
+<text x="175.0" y="379.2" font-size="14.0" text-anchor="middle"><tspan class="mono">alpha_weighted</tspan><tspan> o </tspan><tspan class="mono">alpha_diffuse</tspan></text>
+<rect class="proc" x="365.0" y="318.6" width="320.0" height="74.3" rx="7.0"/>
+<text x="525.0" y="341.7" font-size="14.0" text-anchor="middle"><tspan class="mono">alpha_coupled</tspan><tspan>: </tspan><tspan class="mono">CavAc.Geom</tspan><tspan>, </tspan><tspan class="mono">Ext</tspan><tspan>,</tspan></text>
+<text x="525.0" y="360.5" font-size="14.0" text-anchor="middle"><tspan class="mono">build_cache</tspan><tspan>, </tspan><tspan class="mono">slab_layers</tspan></text>
+<text x="525.0" y="379.2" font-size="14.0" text-anchor="middle"><tspan>→ </tspan><tspan class="mono">alpha_*_f</tspan></text>
+<rect class="proc" x="200.0" y="422.8" width="300.0" height="36.8" rx="7.0"/>
+<text x="350.0" y="446.0" font-size="14.0" text-anchor="middle"><tspan class="mono">third_octave</tspan><tspan>: medias por tercio</tspan></text>
+<rect class="datos" x="200.0" y="483.6" width="300.0" height="36.8" rx="18.4"/>
+<text x="350.0" y="506.7" font-size="14.0" text-anchor="middle"><tspan>(</tspan><tspan font-style="italic">f</tspan><tspan>, α, </tspan><tspan font-style="italic">f</tspan><tspan font-size="10.1" dy="3.6">b</tspan><tspan dy="-3.6">, α</tspan><tspan font-size="10.1" dy="3.6">b</tspan><tspan dy="-3.6">, título, </tspan><tspan class="mono">p</tspan><tspan>)</tspan></text>
+<path class="linea" d="M350.0,65.5 L350.0,82.5"/>
+<polygon class="punta" points="350.0,89.5 345.4,80.5 354.6,80.5"/>
+<path class="linea" d="M350.0,145.0 L350.0,162.0"/>
+<polygon class="punta" points="350.0,169.0 345.4,160.0 354.6,160.0"/>
+<path class="linea" d="M350.0,205.8 L350.0,222.8"/>
+<polygon class="punta" points="350.0,229.8 345.4,220.8 354.6,220.8"/>
+<path class="linea" d="M350.0,459.6 L350.0,476.6"/>
+<polygon class="punta" points="350.0,483.6 345.4,474.6 354.6,474.6"/>
+<path class="linea" d="M250.0,259.2 L183.0,259.2 Q175.0,259.2 175.0,267.2 L175.0,311.6"/>
+<polygon class="punta" points="175.0,318.6 170.4,309.6 179.6,309.6"/>
+<text x="212.5" y="252.2" font-size="12.0" text-anchor="middle" class="suave halo"><tspan>no</tspan></text>
+<path class="linea" d="M450.0,259.2 L517.0,259.2 Q525.0,259.2 525.0,267.2 L525.0,311.6"/>
+<polygon class="punta" points="525.0,318.6 520.4,309.6 529.6,309.6"/>
+<text x="487.5" y="252.2" font-size="12.0" text-anchor="middle" class="suave halo"><tspan>sí</tspan></text>
+<path class="linea" d="M175.0,392.8 L175.0,433.2 Q175.0,441.2 183.0,441.2 L193.0,441.2"/>
+<polygon class="punta" points="200.0,441.2 191.0,445.8 191.0,436.6"/>
+<path class="linea" d="M525.0,392.8 L525.0,433.2 Q525.0,441.2 517.0,441.2 L507.0,441.2"/>
+<polygon class="punta" points="500.0,441.2 509.0,436.6 509.0,445.8"/>
+</svg>
+</p><p><em>Flujo de <code>compute_alpha</code>. La incidencia (<code>:normal</code>, <code>:oblicua</code>, <code>:ponderada</code>, <code>:difusa</code>) decide qué promedio se aplica en cada rama.</em></p><p>Los campos de la interfaz se agrupan en <code>MATERIAL_FIELDS</code>, <code>SKELETON_FIELDS</code>, <code>ANGLE_FIELDS</code>, <code>MIX_FIELDS</code>, <code>COUPLED_FIELDS</code>, <code>SIMULATION_FIELDS</code> y <code>DP_FIELDS</code>; cada entrada es (clave, etiqueta, valor por defecto) y <code>default_params()</code> construye la <code>NamedTuple</code> inicial, que luego se modifica con <code>merge</code>. <code>film_de_params(p)</code> traduce <code>film_par</code> (1/0) a <code>:paralelo</code>/<code>:serie</code>; los JSON antiguos sin esa clave quedan en serie. <code>titulo(p, dp)</code> genera el texto descriptivo del cálculo.</p></article><nav class="docs-footer"><a class="docs-footer-prevpage" href="cap05.html">« 5. La cara de la placa: película y cara por áreas</a><a class="docs-footer-nextpage" href="cap07.html">7. Cavidad acoplada 2D (<code>CavAc</code>) »</a><div class="flexbox-break"></div><p class="footer-message">Simulador de absorción de un falso techo poroso · TFG de Santiago Martín Canessa</p></nav></div><div class="modal" id="documenter-settings"><div class="modal-background"></div><div class="modal-card"><header class="modal-card-head"><p class="modal-card-title">Settings</p><button class="delete"></button></header><section class="modal-card-body"><p><label class="label">Theme</label><div class="select"><select id="documenter-themepicker"><option value="auto">Automatic (OS)</option><option value="documenter-light">documenter-light</option><option value="documenter-dark">documenter-dark</option><option value="catppuccin-latte">catppuccin-latte</option><option value="catppuccin-frappe">catppuccin-frappe</option><option value="catppuccin-macchiato">catppuccin-macchiato</option><option value="catppuccin-mocha">catppuccin-mocha</option></select></div></p><hr/><p>This document was generated with <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> version 1.20.0 on <span class="colophon-date" title="Wednesday 9 December 2026 19:29">Wednesday 9 December 2026</span>. Using Julia version 1.11.9.</p></section><footer class="modal-card-foot"></footer></div></div></div></body></html>

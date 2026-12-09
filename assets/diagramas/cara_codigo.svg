@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="dg" viewBox="0 0 780.0 394.8" width="780.0" height="394.8" role="img">
+<style>.dg{font-family:Lato,"Helvetica Neue",Arial,sans-serif}
+.dg text{fill:var(--d-texto,#2e3440)}
+.dg .mono{font-family:JuliaMono,Consolas,"DejaVu Sans Mono",monospace;font-size:0.93em}
+.dg text.suave,.dg .suave{fill:var(--d-suave,#5a6270)}
+.dg .halo{paint-order:stroke;stroke:var(--d-fondo,#fff);stroke-width:4px;stroke-linejoin:round}
+.dg .proc{fill:var(--d-proc-f,#edf3fb);stroke:var(--d-proc-b,#4f80bd);stroke-width:1.3}
+.dg .datos{fill:var(--d-datos-f,#e9f5ec);stroke:var(--d-datos-b,#3c8d5a);stroke-width:1.3}
+.dg .dec{fill:var(--d-dec-f,#fdf1e3);stroke:var(--d-dec-b,#c0782a);stroke-width:1.3}
+.dg .arch{fill:var(--d-arch-f,#f3f4f6);stroke:var(--d-arch-b,#9aa1ab);stroke-width:1.3}
+.dg .arch-pliegue{fill:none;stroke:var(--d-arch-b,#9aa1ab);stroke-width:1.3}
+.dg .ext{fill:var(--d-ext-f,#f5eef8);stroke:var(--d-ext-b,#8e5ba8);stroke-width:1.3;stroke-dasharray:5 3}
+.dg .fin{fill:var(--d-fondo,#fff);stroke:var(--d-suave,#5a6270);stroke-width:1.3}
+.dg .linea{fill:none;stroke:var(--d-linea,#6b7380);stroke-width:1.5}
+.dg .disc{stroke-dasharray:6 4}
+.dg .punta{fill:var(--d-linea,#6b7380)}
+.dg .cota{fill:none;stroke:var(--d-suave,#5a6270);stroke-width:1}
+.dg .punta-cota{fill:var(--d-suave,#5a6270)}
+.dg .guia{fill:none;stroke:var(--d-suave,#5a6270);stroke-width:1;stroke-dasharray:2 3}
+.dg .borde{fill:none;stroke:var(--d-texto,#2e3440);stroke-width:1.2}
+.dg .aula{fill:var(--d-aula,#f1f5fb)}
+.dg .plenum{fill:var(--d-plenum,#e4eefa)}
+.dg .forjado{fill:var(--d-forjado,#c3c8cf)}
+.dg .forjado2{fill:var(--d-forjado2,#a7adb6)}
+.dg .forjado3{fill:var(--d-forjado3,#d9dde2)}
+.dg .losa{fill:var(--d-losa,#f4e6d2)}
+.dg .rayado{stroke:var(--d-losa-b,#c99a62);stroke-width:1.3}
+.dg .piel{fill:var(--d-piel,#aeb4bc)}
+.dg .rendija{fill:var(--d-rendija,#d4e6f7)}
+.dg .azul{fill:none;stroke:var(--d-azul,#1f5fa8);stroke-width:2}
+.dg .verde{fill:none;stroke:var(--d-verde,#2e8b57);stroke-width:2}
+.dg .rojo{fill:none;stroke:var(--d-rojo,#c0392b);stroke-width:2}
+.dg .gris{fill:none;stroke:var(--d-linea,#6b7380);stroke-width:2}
+.dg .p-azul{fill:var(--d-azul,#1f5fa8)}
+.dg .p-verde{fill:var(--d-verde,#2e8b57)}
+.dg .p-rojo{fill:var(--d-rojo,#c0392b)}
+.dg .p-gris{fill:var(--d-linea,#6b7380)}
+.dg text.t-azul{fill:var(--d-azul,#1f5fa8)}
+.dg text.t-verde{fill:var(--d-verde,#2e8b57)}
+.dg text.t-rojo{fill:var(--d-rojo,#c0392b)}
+.dg .rojo-disc{fill:none;stroke:var(--d-rojo,#c0392b);stroke-width:1.6;stroke-dasharray:7 4}
+.dg .tabique{fill:none;stroke:var(--d-linea,#6b7380);stroke-width:2}
+.dg .evan{fill:var(--d-evan,#fbe3c4)}
+.dg .punto{fill:var(--d-texto,#2e3440)}
+.dg .hueco{fill:var(--d-fondo,#fff);stroke:var(--d-texto,#2e3440);stroke-width:1.3}
+</style>
+<rect class="datos" x="175.0" y="10.0" width="430.0" height="55.5" rx="20.0"/>
+<text x="390.0" y="33.1" font-size="14.0" text-anchor="middle"><tspan>fábrica: τ, </tspan><tspan font-style="italic">b</tspan><tspan>, </tspan><tspan font-style="italic">t</tspan><tspan>, </tspan><tspan font-style="italic">m</tspan></text>
+<text x="390.0" y="51.9" font-size="14.0" text-anchor="middle"><tspan>aula: τ·</tspan><tspan font-style="italic">k</tspan><tspan font-size="10.1" dy="3.6">τ</tspan><tspan dy="-3.6">, </tspan><tspan font-style="italic">b</tspan><tspan>·</tspan><tspan font-style="italic">k</tspan><tspan font-size="10.1" dy="3.6">b</tspan><tspan dy="-3.6">, </tspan><tspan font-style="italic">t</tspan><tspan> + Δ</tspan><tspan font-style="italic">m</tspan><tspan>/ρ</tspan><tspan font-size="10.1" dy="3.6">p</tspan><tspan dy="-3.6">, </tspan><tspan font-style="italic">m</tspan><tspan> + Δ</tspan><tspan font-style="italic">m</tspan></text>
+<rect class="proc" x="190.0" y="89.5" width="400.0" height="36.8" rx="7.0"/>
+<text x="390.0" y="112.7" font-size="14.0" text-anchor="middle"><tspan class="mono">cara_areas(τ, b, t, m, air)</tspan><tspan> → </tspan><tspan class="mono">CaraAreas</tspan></text>
+<rect class="proc" x="190.0" y="150.3" width="400.0" height="36.8" rx="7.0"/>
+<text x="390.0" y="173.4" font-size="14.0" text-anchor="middle"><tspan class="mono">cara_impedance(c, ω)</tspan><tspan>: ecs. (5.6)–(5.13)</tspan></text>
+<rect class="proc" x="190.0" y="211.0" width="400.0" height="55.5" rx="7.0"/>
+<text x="390.0" y="234.2" font-size="14.0" text-anchor="middle"><tspan class="mono">film_impedance(Rf, ms, ω, c::CaraAreas)</tspan></text>
+<text x="390.0" y="252.9" font-size="14.0" text-anchor="middle"><tspan>(ignora </tspan><tspan font-style="italic">R</tspan><tspan font-size="10.1" dy="3.6">f</tspan><tspan dy="-3.6"> y </tspan><tspan font-style="italic">m</tspan><tspan font-size="10.1" dy="3.6">s</tspan><tspan dy="-3.6">)</tspan></text>
+<rect class="proc" x="10.0" y="310.6" width="250.0" height="74.3" rx="7.0"/>
+<text x="135.0" y="333.7" font-size="14.0" text-anchor="middle"><tspan font-weight="700">Columnas / ficha</tspan></text>
+<text x="135.0" y="352.5" font-size="14.0" text-anchor="middle"><tspan class="mono">alpha_at_angle</tspan></text>
+<text x="135.0" y="371.2" font-size="14.0" text-anchor="middle"><tspan font-style="italic">Z</tspan><tspan font-size="10.1" dy="3.6">s</tspan><tspan dy="-3.6"> = </tspan><tspan font-style="italic">p</tspan><tspan font-size="10.1" dy="3.6">0</tspan><tspan dy="-3.6">/</tspan><tspan font-style="italic">v</tspan><tspan font-size="10.1" dy="3.6">0</tspan><tspan dy="-3.6"> + </tspan><tspan font-style="italic">Z</tspan><tspan font-size="10.1" dy="3.6">f</tspan></text>
+<rect class="proc" x="265.0" y="310.6" width="250.0" height="74.3" rx="7.0"/>
+<text x="390.0" y="333.7" font-size="14.0" text-anchor="middle"><tspan font-weight="700">Cavidad acoplada</tspan></text>
+<text x="390.0" y="352.5" font-size="14.0" text-anchor="middle"><tspan class="mono">slab_layers</tspan><tspan> → </tspan><tspan class="mono">Layer.Zf</tspan></text>
+<text x="390.0" y="371.2" font-size="14.0" text-anchor="middle"><tspan font-style="italic">D</tspan><tspan font-size="10.1" dy="3.6">d</tspan><tspan dy="-3.6"> = A + B</tspan><tspan font-style="italic">Y</tspan><tspan> + </tspan><tspan font-style="italic">Z</tspan><tspan font-size="10.1" dy="3.6">f</tspan><tspan font-style="italic" dy="-3.6">N</tspan><tspan font-size="10.1" dy="3.6">m</tspan></text>
+<rect class="proc" x="520.0" y="310.6" width="250.0" height="74.3" rx="7.0"/>
+<text x="645.0" y="333.7" font-size="14.0" text-anchor="middle"><tspan font-weight="700">FEM</tspan></text>
+<text x="645.0" y="352.5" font-size="14.0" text-anchor="middle"><tspan class="mono">export_layer</tspan><tspan> → </tspan><tspan class="mono">Re_Zf</tspan><tspan>, </tspan><tspan class="mono">Im_Zf</tspan></text>
+<text x="645.0" y="371.2" font-size="14.0" text-anchor="middle"><tspan font-style="italic">Z</tspan><tspan font-size="10.1" dy="3.6">t</tspan><tspan dy="-3.6"> = </tspan><tspan font-style="italic">Z</tspan><tspan font-size="10.1" dy="3.6">f</tspan><tspan dy="-3.6"> + </tspan><tspan font-style="italic">Z</tspan><tspan font-size="10.1" dy="3.6">rm</tspan></text>
+<path class="linea" d="M390.0,65.5 L390.0,82.5"/>
+<polygon class="punta" points="390.0,89.5 385.4,80.5 394.6,80.5"/>
+<path class="linea" d="M390.0,126.3 L390.0,143.3"/>
+<polygon class="punta" points="390.0,150.3 385.4,141.3 394.6,141.3"/>
+<path class="linea" d="M390.0,187.0 L390.0,204.0"/>
+<polygon class="punta" points="390.0,211.0 385.4,202.0 394.6,202.0"/>
+<path class="linea" d="M390.0,266.6 L390.0,303.6"/>
+<polygon class="punta" points="390.0,310.6 385.4,301.6 394.6,301.6"/>
+<path class="linea" d="M390.0,266.6 L390.0,280.6 Q390.0,288.6 382.0,288.6 L142.5,288.6 Q135.0,288.6 135.0,296.1 L135.0,303.6"/>
+<polygon class="punta" points="135.0,310.6 130.4,301.6 139.6,301.6"/>
+<path class="linea" d="M390.0,266.6 L390.0,280.6 Q390.0,288.6 398.0,288.6 L637.5,288.6 Q645.0,288.6 645.0,296.1 L645.0,303.6"/>
+<polygon class="punta" points="645.0,310.6 640.4,301.6 649.6,301.6"/>
+</svg>
