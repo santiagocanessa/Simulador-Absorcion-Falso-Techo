@@ -29,11 +29,9 @@ Hay dos formas de usarlo:
 ## Opción A — Windows, sin saber Julia
 
 **Requisitos:** Windows 10 u 11 (64 bits), conexión a Internet la primera vez y unos
-6 GB libres en el disco C:. No hace falta ser administrador ni instalar nada a mano.
+6 GB libres en el disco C:. 
 
 1. Ve a **[Releases](../../releases/latest)** y descarga el `.zip` de la última versión.
-   (Si usas el botón verde «Code → Download ZIP» también funciona, pero te bajas la
-   versión en desarrollo, que puede no ser estable.)
 2. **Descomprímelo.** No funciona si lo abres desde dentro del `.zip`.
 3. Haz doble clic en **`Iniciar simulador.bat`**.
    Si Windows muestra «Windows protegió su PC», pulsa «Más información» →
@@ -44,7 +42,7 @@ Hay dos formas de usarlo:
    La validación FEM es opcional (casilla del asistente, ~1 GB más).
 5. Las siguientes veces, `Iniciar simulador.bat` abre el simulador directamente.
 
-Al arrancar aparece una ventana negra («no cierres esta ventana»): es el motor de
+Al arrancar aparece una ventana negra (no cierres esta ventana): es el motor de
 cálculo, y si la cierras se cierra también el simulador. La ventana del simulador
 tarda en torno a un minuto en aparecer.
 
@@ -131,7 +129,4 @@ El modelo de absorción de la placa porosa parte del código MATLAB original de
 Luc Jaouen (Matelys, 2012). El modelo de doble porosidad sigue a Olny y Boutin,
 *J. Acoust. Soc. Am.* 114(1), 2003.
 
-## Licencia
-
-<!-- Elige una licencia y añade el archivo LICENSE. Ten en cuenta que parte del código
      deriva de un original con licencia copyleft: revisa qué licencia tenía. -->
