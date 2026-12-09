@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="referrer" content="no-referrer"/><title>Inicio · Simulador de absorción</title><meta name="title" content="Inicio · Simulador de absorción"/><meta property="og:title" content="Inicio · Simulador de absorción"/><meta property="twitter:title" content="Inicio · Simulador de absorción"/><meta name="description" content="Documentation for Simulador de absorción."/><meta property="og:description" content="Documentation for Simulador de absorción."/><meta property="twitter:description" content="Documentation for Simulador de absorción."/><script data-outdated-warner src="assets/warner.js"></script><link href="https://cdnjs.cloudflare.com/ajax/libs/lato-font/3.0.0/css/lato-font.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/juliamono/0.63.2/juliamono.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/fontawesome.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/solid.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/brands.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.8/katex.min.css" rel="stylesheet" type="text/css"/><script>documenterBaseURL="."</script><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.6/require.min.js" data-main="assets/documenter.js"></script><script src="search_index.js"></script><script src="siteinfo.js"></script><script src="../versions.js"></script><link class="docs-theme-link" rel="stylesheet" type="text/css" href="assets/themes/catppuccin-mocha.css" data-theme-name="catppuccin-mocha"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="assets/themes/catppuccin-macchiato.css" data-theme-name="catppuccin-macchiato"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="assets/themes/catppuccin-frappe.css" data-theme-name="catppuccin-frappe"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="assets/themes/catppuccin-latte.css" data-theme-name="catppuccin-latte"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="assets/themes/documenter-dark.css" data-theme-name="documenter-dark" data-theme-primary-dark/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="assets/themes/documenter-light.css" data-theme-name="documenter-light" data-theme-primary/><script src="assets/themeswap.js"></script><link href="assets/estilo.css" rel="stylesheet" type="text/css"/></head><body><div id="documenter"><nav class="docs-sidebar"><div class="docs-package-name"><span class="docs-autofit"><a href="index.html">Simulador de absorción</a></span></div><button class="docs-search-query input is-rounded is-small is-clickable my-2 mx-auto py-1 px-2" id="documenter-search-query">Search docs (Ctrl + /)</button><ul class="docs-menu"><li class="is-active"><a class="tocitem" href="index.html">Inicio</a><ul class="internal"><li><a class="tocitem" href="#Qué-hace"><span>Qué hace</span></a></li><li><a class="tocitem" href="#Un-primer-cálculo"><span>Un primer cálculo</span></a></li><li><a class="tocitem" href="#Flujo-de-trabajo"><span>Flujo de trabajo</span></a></li><li><a class="tocitem" href="#Galería-de-ejemplos"><span>Galería de ejemplos</span></a></li><li><a class="tocitem" href="#Contenido"><span>Contenido</span></a></li></ul></li><li><a class="tocitem" href="ejemplos.html">Ejemplos</a></li><li><input class="collapse-toggle" id="menuitem-3" type="checkbox"/><label class="tocitem" for="menuitem-3"><span class="docs-label">Guía de uso</span><i class="docs-chevron"></i></label><ul class="collapsed"><li><a class="tocitem" href="guia/guia01.html">1. Introducción</a></li><li><a class="tocitem" href="guia/guia02.html">2. Instalación y arranque</a></li><li><a class="tocitem" href="guia/guia03.html">3. La ventana del simulador</a></li><li><a class="tocitem" href="guia/guia04.html">4. Datos de partida</a></li><li><a class="tocitem" href="guia/guia05.html">5. Modelo de absorción</a></li><li><a class="tocitem" href="guia/guia06.html">6. Optimizador</a></li><li><a class="tocitem" href="guia/guia07.html">7. Resultados del ajuste</a></li><li><a class="tocitem" href="guia/guia08.html">8. Validación FEM</a></li><li><a class="tocitem" href="guia/guia09.html">9. Flujo completo para obtener los resultados del TFG</a></li><li><a class="tocitem" href="guia/guia10.html">10. Problemas frecuentes</a></li></ul></li><li><input class="collapse-toggle" id="menuitem-4" type="checkbox"/><label class="tocitem" for="menuitem-4"><span class="docs-label">Documentación técnica</span><i class="docs-chevron"></i></label><ul class="collapsed"><li><a class="tocitem" href="tecnica/cap01.html">1. Introducción</a></li><li><a class="tocitem" href="tecnica/cap02.html">2. Convenciones y notación</a></li><li><a class="tocitem" href="tecnica/cap03.html">3. El aire</a></li><li><a class="tocitem" href="tecnica/cap04.html">4. Material poroso: JCAL, Biot y doble porosidad</a></li><li><a class="tocitem" href="tecnica/cap05.html">5. La cara de la placa: película y cara por áreas</a></li><li><a class="tocitem" href="tecnica/cap06.html">6. Losa porosa sobre el plenum: modelo de columnas</a></li><li><a class="tocitem" href="tecnica/cap07.html">7. Cavidad acoplada 2D (<code>CavAc</code>)</a></li><li><a class="tocitem" href="tecnica/cap08.html">8. El dato: residuo del techo y Monte Carlo</a></li><li><a class="tocitem" href="tecnica/cap09.html">9. Optimizador conjunto (<code>fit_joint_v12.jl</code>)</a></li><li><a class="tocitem" href="tecnica/cap10.html">10. Modelo de elementos finitos (<code>src/modos/</code>)</a></li><li><a class="tocitem" href="tecnica/cap11.html">11. Verificación y validación</a></li><li><a class="tocitem" href="tecnica/cap12.html">12. Interfaces</a></li><li><a class="tocitem" href="tecnica/cap13.html">13. Uso práctico</a></li><li><a class="tocitem" href="tecnica/cap14.html">14. Resumen de ecuaciones clave</a></li></ul></li></ul><div class="docs-version-selector field has-addons"><div class="control"><span class="docs-label button is-static is-size-7">Version</span></div><div class="docs-selector control is-expanded"><div class="select is-fullwidth is-size-7"><select id="documenter-version-selector"></select></div></div></div></nav><div class="docs-main"><header class="docs-navbar"><a class="docs-sidebar-button docs-navbar-link fa-solid fa-bars is-hidden-desktop" id="documenter-sidebar-button" href="#"></a><nav class="breadcrumb"><ul class="is-hidden-mobile"><li class="is-active"><a href="index.html">Inicio</a></li></ul><ul class="is-hidden-tablet"><li class="is-active"><a href="index.html">Inicio</a></li></ul></nav><div class="docs-right"><a class="docs-navbar-link" href="https://github.com/smaque121/Simulador-Absorcion-Falso-Techo" title="View the repository on GitHub"><span class="docs-icon fa-brands"></span><span class="docs-label is-hidden-touch">GitHub</span></a><a class="docs-settings-button docs-navbar-link fa-solid fa-gear" id="documenter-settings-button" href="#" title="Settings"></a><a class="docs-article-toggle-button fa-solid fa-chevron-up" id="documenter-article-toggle-button" href="javascript:;" title="Collapse all docstrings"></a></div></header><article class="content" id="documenter-page"><h1 id="Simulador-de-absorción-de-un-falso-techo-poroso"><a class="docs-heading-anchor" href="#Simulador-de-absorción-de-un-falso-techo-poroso">Simulador de absorción de un falso techo poroso</a><a id="Simulador-de-absorción-de-un-falso-techo-poroso-1"></a><a class="docs-heading-anchor-permalink" href="#Simulador-de-absorción-de-un-falso-techo-poroso" title="Permalink"></a></h1><div class="heroe">
+  <p class="heroe-lema">
+    Modelo físico de un techo suspendido de placas porosas sobre un plenum de aire, ajustado a la vez a la
+    ficha ISO&nbsp;354 del fabricante y a la absorción medida en un aula, y verificado con elementos finitos.
+  </p>
+  <div class="heroe-botones">
+    <a class="boton boton-principal" href="guia/guia02.html">Instalar y empezar</a>
+    <a class="boton" href="ejemplos.html">Ejemplos</a>
+    <a class="boton" href="tecnica/cap01.html">Documentación técnica</a>
+    <a class="boton" href="https://github.com/smaque121/Simulador-Absorcion-Falso-Techo">Código en GitHub</a>
+  </div>
+  <p class="heroe-pie">Julia 1.11 · interfaz gráfica CImGui/ImPlot · FEM con Gridap (Julia 1.10) · Windows</p>
+</div><h2 id="Qué-hace"><a class="docs-heading-anchor" href="#Qué-hace">Qué hace</a><a id="Qué-hace-1"></a><a class="docs-heading-anchor-permalink" href="#Qué-hace" title="Permalink"></a></h2><div class="rasgos">
+  <a class="rasgo" href="tecnica/cap04.html">
+    <strong>Placa porosa Biot–JCAL</strong>
+    <span>Fluido equivalente de Johnson–Champoux–Allard–Lafarge, esqueleto de Biot y doble porosidad opcional.</span>
+  </a>
+  <a class="rasgo" href="tecnica/cap05.html">
+    <strong>Cara pintada</strong>
+    <span>Película en serie o permeable, y cara por áreas: rendijas abiertas en paralelo con una piel pintada.</span>
+  </a>
+  <a class="rasgo" href="tecnica/cap07.html">
+    <strong>Plenum acoplado 2D</strong>
+    <span>Cavidad periódica del forjado reticular, resuelta por modos con radiación de Floquet al aula.</span>
+  </a>
+  <a class="rasgo" href="tecnica/cap08.html">
+    <strong>Residuo medido con Monte Carlo</strong>
+    <span>Absorción del techo despejada del T<sub>30</sub> con Sabine, Eyring o Fitzroy–Kuttruff, con su incertidumbre.</span>
+  </a>
+  <a class="rasgo" href="tecnica/cap09.html">
+    <strong>Ajuste conjunto</strong>
+    <span>Nelder–Mead multiarranque contra la ficha ISO 354 y el residuo del aula con el mismo material.</span>
+  </a>
+  <a class="rasgo" href="tecnica/cap10.html">
+    <strong>Verificación con FEM</strong>
+    <span>Modelo de elementos finitos independiente del plenum que comprueba el ajuste banda a banda.</span>
+  </a>
+</div><h2 id="Un-primer-cálculo"><a class="docs-heading-anchor" href="#Un-primer-cálculo">Un primer cálculo</a><a id="Un-primer-cálculo-1"></a><a class="docs-heading-anchor-permalink" href="#Un-primer-cálculo" title="Permalink"></a></h2><p>El núcleo físico es el módulo <code>AbsorcionCore</code>, sin dependencias gráficas. Una llamada a <code>compute_alpha</code> con los parámetros por defecto da la curva <span>$\alpha(f)$</span> y sus medias por tercio de octava. La figura se genera con este mismo código cada vez que se construye la web.</p><div class="codigo-figura">
+<div class="codigo-figura-codigo">
+<pre><code class="language-julia hljs">include("src/AbsorcionCore.jl")
+using .AbsorcionCore, CairoMakie
+
+p = merge(default_params(),
+          (sim_mode = "Logaritmica", fmin = 50.0, nPun = 12.0))
+r = compute_alpha(p)   # placa de 15 mm sobre el forjado
+
+fig = Figure(size = (560, 340))
+ax = Axis(fig[1, 1]; xscale = log10,
+          xticks = [125, 250, 500, 1000, 2000, 4000],
+          xlabel = "Frecuencia (Hz)", ylabel = "α")
+lines!(ax, r.f, r.alpha; color = :gray60, label = "α(f)")
+scatterlines!(ax, r.fb, r.ab; color = :black,
+              label = "tercios de octava")
+axislegend(ax; position = :rb)
+fig</code></pre>
+</div>
+<div class="codigo-figura-figura">
+<img src="assets/galeria/primer_calculo.png" alt="Absorción por defecto frente a la frecuencia">
+</div>
+</div><p>El resultado es una tupla con nombre: <code>r.f</code> y <code>r.alpha</code> son la curva completa y <code>r.fb</code>, <code>r.ab</code> las bandas. El código se ejecuta desde <code>SimuladorAbsorcion/</code> en el REPL de Julia 1.11 con el entorno de la aplicación (<code>julia +1.11 --project</code>).</p><h2 id="Flujo-de-trabajo"><a class="docs-heading-anchor" href="#Flujo-de-trabajo">Flujo de trabajo</a><a id="Flujo-de-trabajo-1"></a><a class="docs-heading-anchor-permalink" href="#Flujo-de-trabajo" title="Permalink"></a></h2><p>La interfaz gráfica sigue estos cuatro pasos; cada uno lee lo que escribió el anterior.</p><ol class="flujo">
+  <li>
+    <span class="flujo-num">1</span>
+    <strong>Datos</strong>
+    <span>Catálogo de materiales y aulas, y Monte Carlo del residuo del techo a partir del T<sub>30</sub> medido.</span>
+    <a href="guia/guia04.html">Guía</a> · <a href="tecnica/cap08.html">Teoría</a>
+  </li>
+  <li>
+    <span class="flujo-num">2</span>
+    <strong>Modelo</strong>
+    <span>Cálculo directo de α para cualquier combinación de placa, cara, plenum e incidencia.</span>
+    <a href="guia/guia05.html">Guía</a> · <a href="tecnica/cap02.html">Teoría</a>
+  </li>
+  <li>
+    <span class="flujo-num">3</span>
+    <strong>Ajuste</strong>
+    <span>Planes del optimizador contra la ficha y el residuo; resultados ordenados por pérdida.</span>
+    <a href="guia/guia06.html">Guía</a> · <a href="tecnica/cap09.html">Teoría</a>
+  </li>
+  <li>
+    <span class="flujo-num">4</span>
+    <strong>Validación</strong>
+    <span>FEM de los mejores casos, Monte Carlo del modelo y predicción del T<sub>30</sub> en otra aula.</span>
+    <a href="guia/guia08.html">Guía</a> · <a href="tecnica/cap10.html">Teoría</a>
+  </li>
+</ol><h2 id="Galería-de-ejemplos"><a class="docs-heading-anchor" href="#Galería-de-ejemplos">Galería de ejemplos</a><a id="Galería-de-ejemplos-1"></a><a class="docs-heading-anchor-permalink" href="#Galería-de-ejemplos" title="Permalink"></a></h2><p>Cada ejemplo cambia una sola parte del modelo. Las gráficas se calculan al construir la web; el código completo está en <a href="ejemplos.html">Ejemplos</a>.</p><div class="galeria">
+  <a class="galeria-item" href="ejemplos.html#Profundidad-del-plenum">
+    <img src="assets/galeria/plenum.png" alt="">
+    <strong>Profundidad del plenum</strong>
+    <span>200, 500 y 846 mm de columna única.</span>
+  </a>
+  <a class="galeria-item" href="ejemplos.html#Forjado-reticular:-mezcla-de-profundidades">
+    <img src="assets/galeria/forjado.png" alt="">
+    <strong>Forjado reticular</strong>
+    <span>Columna única frente a la mezcla de profundidades.</span>
+  </a>
+  <a class="galeria-item" href="ejemplos.html#Ángulo-de-incidencia">
+    <img src="assets/galeria/incidencia.png" alt="">
+    <strong>Ángulo de incidencia</strong>
+    <span>Normal, ponderada del aula y difusa de Paris.</span>
+  </a>
+  <a class="galeria-item" href="ejemplos.html#Película-de-pintura">
+    <img src="assets/galeria/pelicula.png" alt="">
+    <strong>Película de pintura</strong>
+    <span>Sin película, estanca y permeable.</span>
+  </a>
+  <a class="galeria-item" href="ejemplos.html#Cavidad-acoplada">
+    <img src="assets/galeria/cavidad.png" alt="">
+    <strong>Cavidad acoplada</strong>
+    <span>Columnas independientes frente a la cavidad 2D.</span>
+  </a>
+  <a class="galeria-item" href="ejemplos.html#Cara-por-áreas">
+    <img src="assets/galeria/cara.png" alt="">
+    <strong>Cara por áreas</strong>
+    <span>Impedancia de la cara de fábrica y de la repintada.</span>
+  </a>
+</div><h2 id="Contenido"><a class="docs-heading-anchor" href="#Contenido">Contenido</a><a id="Contenido-1"></a><a class="docs-heading-anchor-permalink" href="#Contenido" title="Permalink"></a></h2><table><tr><th style="text-align: left">Parte</th><th style="text-align: left">Contenido</th></tr><tr><td style="text-align: left"><a href="guia/guia01.html">Guía de uso</a></td><td style="text-align: left">Instalación en Windows y recorrido por la interfaz gráfica, página a página, con capturas.</td></tr><tr><td style="text-align: left"><a href="ejemplos.html">Ejemplos</a></td><td style="text-align: left">Efecto de cada parte del modelo, con código ejecutable.</td></tr><tr><td style="text-align: left"><a href="tecnica/cap01.html">Documentación técnica</a></td><td style="text-align: left">Ecuaciones, algoritmos y su correspondencia con el código.</td></tr></table><p>Esta web se genera con <a href="https://documenter.juliadocs.org">Documenter.jl</a> desde <code>SimuladorAbsorcion/docs/</code> (<code>julia +1.11 --project=docs docs/make.jl</code>).</p></article><nav class="docs-footer"><a class="docs-footer-nextpage" href="ejemplos.html">Ejemplos »</a><div class="flexbox-break"></div><p class="footer-message">Simulador de absorción de un falso techo poroso · TFG de Santiago Martín Canessa</p></nav></div><div class="modal" id="documenter-settings"><div class="modal-background"></div><div class="modal-card"><header class="modal-card-head"><p class="modal-card-title">Settings</p><button class="delete"></button></header><section class="modal-card-body"><p><label class="label">Theme</label><div class="select"><select id="documenter-themepicker"><option value="auto">Automatic (OS)</option><option value="documenter-light">documenter-light</option><option value="documenter-dark">documenter-dark</option><option value="catppuccin-latte">catppuccin-latte</option><option value="catppuccin-frappe">catppuccin-frappe</option><option value="catppuccin-macchiato">catppuccin-macchiato</option><option value="catppuccin-mocha">catppuccin-mocha</option></select></div></p><hr/><p>This document was generated with <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> version 1.20.0 on <span class="colophon-date" title="Wednesday 9 December 2026 17:27">Wednesday 9 December 2026</span>. Using Julia version 1.11.9.</p></section><footer class="modal-card-foot"></footer></div></div></div></body></html>
