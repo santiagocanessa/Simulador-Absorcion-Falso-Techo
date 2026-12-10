@@ -41,7 +41,7 @@ makedocs(
         assets     = ["assets/estilo.css"],
         collapselevel = 1,
         size_threshold = nothing,
-        repolink   = "https://github.com/smaque121/Simulador-Absorcion-Falso-Techo",
+        repolink   = "https://github.com/santiagocanessa/Simulador-Absorcion-Falso-Techo",
         edit_link  = nothing,
         inventory_version = "1.0",
         footer = "Simulador de absorción de un falso techo poroso · TFG de Santiago Martín Canessa"),
@@ -61,6 +61,6 @@ Diagramas.incrustar(joinpath(@__DIR__, "build"))
 
 # Solo en GitHub Actions: publica docs/build en la rama gh-pages (sin carpetas de versión)
 if get(ENV, "GITHUB_ACTIONS", "") == "true"
-    deploydocs(repo = "github.com/smaque121/Simulador-Absorcion-Falso-Techo.git",
+    deploydocs(repo = "github.com/santiagocanessa/Simulador-Absorcion-Falso-Techo.git",
                devbranch = "main", versions = nothing, push_preview = false)
 end

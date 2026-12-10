@@ -77,7 +77,7 @@ de momento no se recomienda. Con [juliaup](https://github.com/JuliaLang/juliaup)
 `juliaup add 1.11`.
 
 ```bash
-git clone https://github.com/smaque121/Simulador-Absorcion-Falso-Techo.git
+git clone https://github.com/santiagocanessa/Simulador-Absorcion-Falso-Techo.git
 cd Simulador-Absorcion-Falso-Techo/SimuladorAbsorcion
 julia +1.11 --project=. -e "using Pkg; Pkg.instantiate()"
 julia +1.11 -t auto,1 --gcthreads=1 --project=. main_gui.jl
@@ -125,8 +125,12 @@ SimuladorAbsorcion/
 
 ## Créditos
 
-El modelo de absorción de la placa porosa parte del código MATLAB original de
-Luc Jaouen (Matelys, 2012). El modelo de doble porosidad sigue a Olny y Boutin,
-*J. Acoust. Soc. Am.* 114(1), 2003.
+El modelo de absorción de la placa porosa parte del script MATLAB `BiotJCAL.m` de
+Luc Jaouen (Matelys, 2012), publicado en [APMR](https://apmr.matelys.com/PropagationModels/BiotTheory/)
+bajo licencia [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). Esta versión es una
+traducción a Julia con modificaciones y ampliaciones. El modelo de doble porosidad sigue a
+Olny y Boutin, *J. Acoust. Soc. Am.* 114(1), 2003.
 
-     deriva de un original con licencia copyleft: revisa qué licencia tenía. -->
+## Licencia
+
+Este proyecto se distribuye bajo la licencia MIT; consulta el archivo [LICENSE](LICENSE).

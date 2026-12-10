@@ -10,7 +10,7 @@
     <a class="boton boton-principal" href="guia/guia02.html">Instalar y empezar</a>
     <a class="boton" href="ejemplos.html">Ejemplos</a>
     <a class="boton" href="tecnica/cap01.html">Documentación técnica</a>
-    <a class="boton" href="https://github.com/smaque121/Simulador-Absorcion-Falso-Techo">Código en GitHub</a>
+    <a class="boton" href="https://github.com/santiagocanessa/Simulador-Absorcion-Falso-Techo">Código en GitHub</a>
   </div>
   <p class="heroe-pie">Julia 1.11 · interfaz gráfica CImGui/ImPlot · FEM con Gridap (Julia 1.10) · Windows</p>
 </div>
